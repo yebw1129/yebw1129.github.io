@@ -619,21 +619,23 @@ window.SITE_DATA = {
     {
       orgZh: "字节跳动 · 前沿领域人才计划（原筋斗云计划）",
       orgEn: "ByteDance · Frontier Tech Talent Program",
-      roleZh: "算法研究实习生 · Memory System & 线上审核架构",
-      roleEn: "Algorithm Research Intern · Memory System & Online Moderation",
+      roleZh: "算法研究实习生 · AutoWorkflow Memory（基于智能体的工作流自进化系统）",
+      roleEn: "Algorithm Research Intern · AutoWorkflow Memory (Agentic Self-Evolving Workflow)",
       period: "2026.10 – 2026.12",
       location: "Shanghai / Beijing",
-      impactZh: ["Recall +2.0pp", "Precision +4.0pp", "高并发线上落地", "Memory 全链路架构"],
-      impactEn: ["Recall +2.0pp", "Precision +4.0pp", "Online Production", "End-to-End Memory Arch"],
+      impactZh: ["Accuracy +4.45pp", "Reject Recall +9.73pp", "Reject Precision +4.73pp", "线上 Recall +2pp / Prec +4pp"],
+      impactEn: ["Accuracy +4.45pp", "Reject Recall +9.73pp", "Reject Precision +4.73pp", "Online Recall +2pp / Prec +4pp"],
       bulletsZh: [
-        "线上 Memory System 架构设计：面向高并发电商内容审核核心场景，主导设计生产级 Agent Memory 架构，系统性解决业务记忆的结构化表征、动态组织、低延迟检索与增量更新问题，将长程记忆能力无缝接入线上审核主链路。",
-        "核心审核指标显著跃升：围绕 Memory 接入前后开展严格的线上/离线对照评估，在满足严苛线上时延约束的前提下，相较原有基线实现 Recall +2.0pp、Precision +4.0pp 的双指标提升，大幅改善复杂长尾违规场景的覆盖率与判别精度。",
-        "端到端 Workflow 链路重构与迭代：深度参与电商平台线上审核 Workflow 编排升级，打通「记忆检索—上下文注入—模型推理—反馈回写更新」闭环，支撑记忆系统在线上业务中的持续演化与稳定放量。"
+        "AutoWorkflow 经验记忆闭环系统：主导设计并落地面向智能体工作流自进化的经验记忆系统，打通经验检索、跨任务复用、效果评估与增量更新的完整闭环。",
+        "双向量表征与双路分层召回：基于 RCA（根因分析）与 Modification 双向量表征，设计任务类别（Family）与错误机制（Mechanism）双路分层召回；融合语义相似度、历史反馈及证据完整度进行联合排序，实现高效的跨 Policy 经验迁移。",
+        "Subagent 记忆演化与防回归保护：引入独立 Subagent 完成执行轨迹抽象、语义去重、冲突检测与增量合并；结合 Beam Search 多分支探索与 Anchor 晋升保护机制，显著降低工作流迭代过程中的性能回归风险。",
+        "显著实验与线上业务收益：在两项同版本 Benchmark 对照实验中，仅积累一期经验即实现平均 Accuracy +4.45pp、Reject Precision +4.73pp、Reject Recall +9.73pp；面向电商内容审核线上链路接入 Memory 架构后，实现线上 Recall +2.0pp、Precision +4.0pp。"
       ],
       bulletsEn: [
-        "Production Memory System Architecture: Led the design of an online Agent Memory architecture for high-concurrency e-commerce content moderation, covering structured memory representation, dynamic organization, low-latency retrieval, and incremental updates.",
-        "Significant Online Metric Gains: Conducted rigorous before/after evaluations under strict production latency budgets, achieving +2.0pp Recall and +4.0pp Precision over the incumbent baseline—substantially improving coverage and accuracy on long-tail edge cases.",
-        "End-to-End Workflow Integration: Upgraded the production moderation workflow to close the loop across memory retrieval, context injection, inference, and feedback-driven memory updates for continuous online iteration."
+        "AutoWorkflow Experience Memory System: Led the design and deployment of an agentic self-evolving workflow memory system closing the loop across experience retrieval, reuse, evaluation, and incremental updates.",
+        "Dual-Vector Representation & Hierarchical Recall: Built dual RCA (Root Cause Analysis) and Modification vector representations with two-way hierarchical recall over Task Family and Error Mechanism, combining semantic similarity, historical feedback, and evidence completeness for joint ranking and cross-policy transfer.",
+        "Subagent Memory Evolution & Anti-Regression Safeguards: Introduced a dedicated subagent for trajectory abstraction, semantic deduplication, conflict detection, and incremental merging, paired with Beam Search multi-branch exploration and Anchor promotion safeguards to prevent iteration regressions.",
+        "Verified Benchmark & Production Gains: Across two controlled same-version benchmarks after a single experience cycle, improved average Accuracy by +4.45pp, Reject Precision by +4.73pp, and Reject Recall by +9.73pp; online e-commerce moderation integration delivered +2.0pp Recall and +4.0pp Precision."
       ]
     },
     {
