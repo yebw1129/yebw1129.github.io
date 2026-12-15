@@ -68,6 +68,10 @@
     document.getElementById("hero-name-sub").textContent = currentLang === "zh" ? p.nameEn : p.nameZh;
     document.getElementById("hero-role").textContent = currentLang === "zh" ? p.roleZh : p.roleEn;
     document.getElementById("hero-tagline").textContent = currentLang === "zh" ? p.taglineZh : p.taglineEn;
+    document.getElementById("hero-edu-ms").textContent =
+      currentLang === "zh" ? "🎓 硕士：2025.09 – 2027.06（预计）" : "🎓 M.S.: 2025.09 – 2027.06 (Expected)";
+    document.getElementById("hero-edu-bs").textContent =
+      currentLang === "zh" ? "🎓 本科：2021.09 – 2025.06（双学位）" : "🎓 B.S.: 2021.09 – 2025.06 (Dual Degree)";
     document.getElementById("hero-advisor").innerHTML =
       (currentLang === "zh" ? "导师：" : "Advisor: ") +
       `<a href="${p.advisor.url}" target="_blank" rel="noopener">${currentLang === "zh" ? p.advisor.nameZh : p.advisor.nameEn}</a>`;
