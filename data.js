@@ -619,21 +619,21 @@ window.SITE_DATA = {
     {
       orgZh: "字节跳动 · 前沿领域人才计划（原筋斗云计划）",
       orgEn: "ByteDance · Frontier Tech Talent Program",
-      roleZh: "算法研究实习生",
-      roleEn: "Algorithm Research Intern",
+      roleZh: "算法研究实习生 · Memory System & 线上审核架构",
+      roleEn: "Algorithm Research Intern · Memory System & Online Moderation",
       period: "2026.10 – 2026.12",
       location: "Shanghai / Beijing",
-      impactZh: ["Recall +2pp", "Precision +4pp", "Online Production"],
-      impactEn: ["Recall +2pp", "Precision +4pp", "Online Production"],
+      impactZh: ["Recall +2.0pp", "Precision +4.0pp", "高并发线上落地", "Memory 全链路架构"],
+      impactEn: ["Recall +2.0pp", "Precision +4.0pp", "Online Production", "End-to-End Memory Arch"],
       bulletsZh: [
-        "线上 Memory 架构：面向电商内容审核场景，负责线上系统的 Memory 架构设计，研究记忆模块在审核链路中的高效接入方式。",
-        "审核效果优化：对比验证引入 Memory 前后的线上审核效果，相较原有方案 Recall 提升 2 个百分点、Precision 提升 4 个百分点，同时改善审核覆盖与判断准确性。",
-        "Workflow 迭代：参与电商平台线上审核 Workflow 链路更新，配合 Memory 架构完成系统集成与持续迭代。"
+        "线上 Memory System 架构设计：面向高并发电商内容审核核心场景，主导设计生产级 Agent Memory 架构，系统性解决业务记忆的结构化表征、动态组织、低延迟检索与增量更新问题，将长程记忆能力无缝接入线上审核主链路。",
+        "核心审核指标显著跃升：围绕 Memory 接入前后开展严格的线上/离线对照评估，在满足严苛线上时延约束的前提下，相较原有基线实现 Recall +2.0pp、Precision +4.0pp 的双指标提升，大幅改善复杂长尾违规场景的覆盖率与判别精度。",
+        "端到端 Workflow 链路重构与迭代：深度参与电商平台线上审核 Workflow 编排升级，打通「记忆检索—上下文注入—模型推理—反馈回写更新」闭环，支撑记忆系统在线上业务中的持续演化与稳定放量。"
       ],
       bulletsEn: [
-        "Online Memory Architecture: Designed and integrated a production memory architecture for e-commerce content moderation workflows.",
-        "Moderation Performance Gain: Validated online A/B impact of memory integration, achieving +2pp Recall and +4pp Precision over the production baseline.",
-        "Workflow Iteration: Contributed to end-to-end moderation workflow upgrades to support seamless memory integration and continuous iteration."
+        "Production Memory System Architecture: Led the design of an online Agent Memory architecture for high-concurrency e-commerce content moderation, covering structured memory representation, dynamic organization, low-latency retrieval, and incremental updates.",
+        "Significant Online Metric Gains: Conducted rigorous before/after evaluations under strict production latency budgets, achieving +2.0pp Recall and +4.0pp Precision over the incumbent baseline—substantially improving coverage and accuracy on long-tail edge cases.",
+        "End-to-End Workflow Integration: Upgraded the production moderation workflow to close the loop across memory retrieval, context injection, inference, and feedback-driven memory updates for continuous online iteration."
       ]
     },
     {
@@ -643,19 +643,19 @@ window.SITE_DATA = {
       roleEn: "Agent Algorithm Research Intern · Mentors: Wenzhao Li & Junkai Ma",
       period: "2026.01 – 2026.09",
       location: "Hangzhou / Shanghai",
-      impactZh: ["AAAI 2027 一作", "MTEB Recall +3pp", "7 Datasets SOTA"],
-      impactEn: ["AAAI 2027 First Author", "MTEB Recall +3pp", "7 Datasets SOTA"],
+      impactZh: ["AAAI 2027 一作", "MTEB Recall +3.0pp", "7 Benchmarks SOTA", "FSDP + RLHF / GRPO"],
+      impactEn: ["AAAI 2027 First Author", "MTEB Recall +3.0pp", "7 Benchmarks SOTA", "FSDP + RLHF / GRPO"],
       bulletsZh: [
-        "Agent 记忆系统：设计基于 DAG 的多维记忆表征、组织与更新流程，通过 event、time、dense、sparse 等边关系关联记忆节点，支持多跳记忆访问。",
-        "混合检索与路由：将原始查询改写为 dense + sparse 混合检索，通过 Router 动态分配权重，整合查询改写、记忆检索与 Memory Update 协同优化。",
-        "分布式模型后训练：基于 Qwen 小模型搭建 RLHF 后训练框架并使用 FSDP 分布式训练；MTEB Recall 较 Qwen-Plus API 提升 3 个百分点，在 LoCoMo、BFCL 等 7 个开源数据集达 SOTA。",
-        "科研产出：以第一作者完成论文《CoEvo-Mem》（已录用 AAAI 2027）、《SAGA》及《ReasonSTL》（在投），并以共同一作完成《VideoEvolve》（在投）。"
+        "多维 DAG Agent Memory System：主导设计面向长程智能体的结构化记忆系统，基于有向无环图（DAG）对记忆节点进行分层表征与组织，通过 event、time、dense、sparse 多类型关系边刻画跨事件、跨时间关联，支持高效多跳检索与动态估值更新。",
+        "混合检索路由与策略-记忆协同进化：提出 Dense + Sparse 双路查询改写与先验引导残差路由器（Prior-guided Residual Router），动态分配多路检索权重，并通过交替优化闭环协同进化检索策略与记忆库，有效克服联合训练中的非平稳耦合难题。",
+        "大规模分布式后训练（FSDP + RLHF）：基于 Qwen 小模型从零搭建 FSDP 分布式 RLHF / 过程奖励后训练管线，针对检索改写、Rerank 与多跳推理开展系统优化；MTEB Recall 较 Qwen-Plus API 提升 +3.0pp（NDCG/MRR 同步提升），在 LoCoMo（81.71 Overall）、BFCL、LiveCodeBench、GPQA Diamond 等 7 个开源基准上全面取得 SOTA。",
+        "密集顶级科研产出：实习期间以第一作者录用 AAAI 2027（CCF-A）论文《CoEvo-Mem》，以第一作者完成《SAGA》（分层知识抽象）与《ReasonSTL》（本地 4B 超越 GPT-5.4 / Claude-Opus-4.7），并以共同第一作者完成长视频记忆协同进化论文《VideoEvolve》（6 大长视频基准 SOTA）。"
       ],
       bulletsEn: [
-        "Agent Memory System: Architected a DAG-based multi-relational memory bank (event, temporal, dense, sparse edges) covering structured representation, organization, and dynamic updates.",
-        "Hybrid Retrieval & Routing: Built dense/sparse query rewriting with a learned dynamic router, jointly optimizing retrieval routing and memory updates.",
-        "Distributed Post-Training: Built an FSDP-based RLHF post-training pipeline for compact Qwen models, improving MTEB Recall by +3pp over Qwen-Plus API and reaching SOTA across 7 benchmarks including LoCoMo and BFCL.",
-        "Research Output: First-authored CoEvo-Mem (AAAI 2027), SAGA, and ReasonSTL, and co-first-authored VideoEvolve."
+        "Multi-Relational DAG Memory System: Architected a scalable DAG-structured memory bank with typed event, temporal, dense, and sparse edges, supporting hierarchical memory representation, multi-hop traversal, and TD-style dynamic valuation updates.",
+        "Hybrid Retrieval Routing & Co-Evolution: Designed dense/sparse query rewriting with a prior-guided residual router, alternating router updates and memory graph evolution to resolve non-stationarity in joint policy-memory optimization.",
+        "Distributed Post-Training (FSDP + RLHF): Built an FSDP-based RLHF and process-reward training pipeline for compact Qwen models—outperforming Qwen-Plus API by +3.0pp Recall on MTEB (with simultaneous NDCG/MRR gains) and achieving SOTA across 7 benchmarks including LoCoMo (81.71), BFCL, LiveCodeBench, and GPQA Diamond.",
+        "High-Impact Publications: First-authored CoEvo-Mem (AAAI 2027, CCF-A), SAGA, and ReasonSTL (4B local model surpassing GPT-5.4 & Claude-Opus-4.7), and co-first-authored VideoEvolve (SOTA across 6 long-video benchmarks)."
       ]
     },
     {
@@ -665,37 +665,37 @@ window.SITE_DATA = {
       roleEn: "Research Intern · PI: Prof. Hang Zhao",
       period: "2025.05 – 2026.01",
       location: "Shanghai",
-      impactZh: ["一作论文 DAP", "NAVSIM PDMS 90.0", "Offline RL"],
-      impactEn: ["First-Author DAP", "NAVSIM PDMS 90.0", "Offline RL"],
+      impactZh: ["一作论文 DAP", "NAVSIM PDMS 90.0", "120M Sparse MoE", "Offline RL (SAC-BC)"],
+      impactEn: ["First-Author DAP", "NAVSIM PDMS 90.0", "120M Sparse MoE", "Offline RL (SAC-BC)"],
       bulletsZh: [
-        "自动驾驶规划研究：围绕自动驾驶规划中的离散化建模与自回归决策开展前沿探索，以第一作者完成论文《DAP: A Discrete-token Autoregressive Planner for Autonomous Driving》（arXiv:2511.13306）。",
-        "离散 Token Transformer：研究基于 VQ-VAE BEV 与离散自车动作 Token 的稀疏 MoE 自回归规划模型，负责模型设计、训练建模与闭环实验验证。",
-        "离线强化学习优化：基于离线强化学习（SAC-BC）对自回归规划模型进行再训练，在 NAVSIM 闭环评测达 90.0 PDMS。"
+        "离散化自回归自动驾驶规划范式：聚焦端到端自动驾驶中的多模态决策与环境演化建模难题，独立探索离散 Token 自回归规划范式，以第一作者完成论文《DAP: A Discrete-token Autoregressive Planner for Autonomous Driving》（arXiv:2511.13306）。",
+        "BEV 与自车轨迹联合离散建模（VQ-VAE + Sparse MoE）：结合 VQ-VAE BEV 语义离散化与 κ-a 轨迹离散表示，搭建带稀疏混合专家（Sparse MoE）层的 Decoder-Only 自回归 Transformer，联合预测未来环境演化与自车轨迹，提供时空对齐的稠密监督信号。",
+        "离线强化学习闭环对齐（SAC-BC）：设计两阶段训练框架，在行为克隆预训练基础上引入离线强化学习（SAC-BC）微调以对齐安全性与舒适度目标；以 120M 轻量纯视觉模型在 NAVSIM v1 闭环评测达 90.0 PDMS（Comfort 100.0，EP 86.8），并在 nuPlan 多项开环指标达 SOTA。"
       ],
       bulletsEn: [
-        "Autonomous Driving Planning: Conducted research on discrete tokenization and autoregressive decision-making, first-authoring DAP (arXiv:2511.13306).",
-        "Discrete-Token MoE Transformer: Designed and trained a sparse-MoE decoder jointly forecasting VQ-VAE BEV tokens and discrete ego trajectory tokens.",
-        "Offline RL Fine-Tuning: Applied offline RL (SAC-BC) post-training to improve closed-loop safety and comfort, reaching 90.0 PDMS on NAVSIM."
+        "Discrete-Token Autoregressive Driving Paradigm: Pioneered discrete tokenization and autoregressive decision-making for end-to-end autonomous driving, first-authoring DAP (arXiv:2511.13306).",
+        "Joint BEV & Trajectory Forecasting (VQ-VAE + Sparse MoE): Built a compact 120M-parameter decoder-only Transformer with sparse MoE layers operating on VQ-VAE BEV tokens and discrete κ-a trajectory tokens, delivering dense spatio-temporally aligned supervision.",
+        "Offline RL Closed-Loop Alignment (SAC-BC): Introduced a two-stage BC + offline SAC-BC fine-tuning pipeline to optimize safety and ride comfort—achieving 90.0 PDMS (100.0 Comfort, 86.8 Ego Progress) on camera-only NAVSIM v1 and SOTA open-loop results on nuPlan."
       ]
     },
     {
       orgZh: "中国电信人工智能研究院 (TeleAI)",
       orgEn: "China Telecom AI Research (TeleAI)",
-      roleZh: "具身智能研究员实习",
+      roleZh: "具身智能研究员实习生",
       roleEn: "Embodied AI Research Intern",
       period: "2024.07 – 2025.01",
       location: "Shanghai",
-      impactZh: ["机器狗 & 机械臂", "3D 动作库", "语音交互闭环"],
-      impactEn: ["Quadruped & Robotic Arm", "3D Skill Library", "Voice-Driven Control"],
+      impactZh: ["四足机器狗 & 机械臂", "3D 可迭代技能库", "语音-大模型-真机闭环"],
+      impactEn: ["Quadruped & Manipulator", "3D Iterative Skill Library", "Voice-to-Robot Closed Loop"],
       bulletsZh: [
-        "具身智能系统开发：参与机器狗与机械臂智能控制开发，聚焦自然语言指令理解、任务序列规划与底层动作执行。",
-        "LLM 可迭代动作库：面向 3D 场景任务序列规划，构建基于大模型的迭代式动作库，将高层语言任务转化为可执行动作序列。",
-        "多模态端到端集成：集成科大讯飞语音识别与中国电信星辰大模型，串联语音输入、指令解析与机器狗实时控制。"
+        "具身智能规划与真机控制研发：深入参与四足机器狗与机械臂的具身智能系统开发，打通自然语言高层语义理解、长程任务序列规划与底层运动原语执行的完整闭环。",
+        "3D 场景下的 LLM 可迭代技能库：面向复杂 3D 物理交互环境，构建基于大语言模型的可扩展、可迭代动作技能库（Skill Library），将开放域语言指令自动分解并映射为可执行、可组合的机器人动作序列与底层接口调用。",
+        "多模态语音-大模型-真机端到端集成：系统集成科大讯飞语音识别（ASR）与中国电信星辰大模型（TeleChat），串联实时语音输入、意图解析、任务编排与机器狗真机控制，落地低延迟自然语言驱动的具身交互系统。"
       ],
       bulletsEn: [
-        "Embodied AI Systems: Developed language-guided task planning and action execution pipelines for quadruped robots and robotic manipulators.",
-        "Iterative 3D Skill Library: Built an LLM-driven iterative action library translating high-level natural language goals into executable 3D robot action sequences.",
-        "End-to-End Voice Integration: Integrated iFLYTEK ASR with China Telecom TeleChat LLM for real-time voice-controlled quadruped interaction."
+        "Embodied Planning & Real-Robot Control: Developed end-to-end embodied AI pipelines for quadruped robots and robotic manipulators, bridging high-level language understanding, task sequence planning, and low-level motion primitives.",
+        "LLM-Driven Iterative 3D Skill Library: Architected an extensible, self-iterating skill library for 3D manipulation and navigation scenarios, decomposing open-ended instructions into executable robot action sequences and API calls.",
+        "Voice-LLM-Robot System Integration: Integrated iFLYTEK ASR with China Telecom's TeleChat LLM to build a low-latency, voice-driven real-robot interaction pipeline from speech input to quadruped execution."
       ]
     }
   ],
