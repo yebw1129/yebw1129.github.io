@@ -649,14 +649,14 @@ window.SITE_DATA = {
       impactEn: ["AAAI 2027 First Author", "MTEB Recall +3.0pp", "7 Benchmarks SOTA", "FSDP + RLHF / GRPO"],
       bulletsZh: [
         "多维 DAG Agent Memory System：主导设计面向长程智能体的结构化记忆系统，基于有向无环图（DAG）对记忆节点进行分层表征与组织，通过 event、time、dense、sparse 多类型关系边刻画跨事件、跨时间关联，支持高效多跳检索与动态估值更新。",
-        "混合检索路由与策略-记忆协同进化：提出 Dense + Sparse 双路查询改写与先验引导残差路由器（Prior-guided Residual Router），动态分配多路检索权重，并通过交替优化闭环协同进化检索策略与记忆库，有效克服联合训练中的非平稳耦合难题。",
-        "大规模分布式后训练（FSDP + RLHF）：基于 Qwen 小模型从零搭建 FSDP 分布式 RLHF / 过程奖励后训练管线，针对检索改写、Rerank 与多跳推理开展系统优化；MTEB Recall 较 Qwen-Plus API 提升 +3.0pp（NDCG/MRR 同步提升），在 LoCoMo（81.71 Overall）、BFCL、LiveCodeBench、GPQA Diamond 等 7 个开源基准上全面取得 SOTA。",
+        "混合检索路由与策略-记忆协同进化（CoEvo-Mem）：提出 Dense + Sparse 双路查询改写与先验引导残差路由器（Prior-guided Residual Router），动态分配多路检索权重，并通过交替优化闭环协同进化检索策略与记忆库，有效克服联合训练中的非平稳耦合难题；该记忆系统在 LoCoMo（81.71 Overall）、BFCL、LiveCodeBench、GPQA Diamond、MMMU Pro 等 7 个开源基准上全面取得同类模型 SOTA。",
+        "大规模分布式后训练（FSDP + RLHF）：基于 Qwen 小模型从零搭建 FSDP 分布式 RLHF / 过程奖励后训练管线，针对检索改写、Rerank 与多跳推理开展业务后训练优化；在 MTEB 评测中 Recall 较调用 Qwen-Plus API 提升 +3.0pp，NDCG 与 MRR 同步提升。",
         "密集顶级科研产出：实习期间以第一作者录用 AAAI 2027（CCF-A）论文《CoEvo-Mem》，以第一作者完成《SAGA》（分层知识抽象）与《ReasonSTL》（本地 4B 超越 GPT-5.4 / Claude-Opus-4.7），并以共同第一作者完成长视频记忆协同进化论文《VideoEvolve》（6 大长视频基准 SOTA）。"
       ],
       bulletsEn: [
         "Multi-Relational DAG Memory System: Architected a scalable DAG-structured memory bank with typed event, temporal, dense, and sparse edges, supporting hierarchical memory representation, multi-hop traversal, and TD-style dynamic valuation updates.",
-        "Hybrid Retrieval Routing & Co-Evolution: Designed dense/sparse query rewriting with a prior-guided residual router, alternating router updates and memory graph evolution to resolve non-stationarity in joint policy-memory optimization.",
-        "Distributed Post-Training (FSDP + RLHF): Built an FSDP-based RLHF and process-reward training pipeline for compact Qwen models—outperforming Qwen-Plus API by +3.0pp Recall on MTEB (with simultaneous NDCG/MRR gains) and achieving SOTA across 7 benchmarks including LoCoMo (81.71), BFCL, LiveCodeBench, and GPQA Diamond.",
+        "Hybrid Retrieval Routing & Co-Evolution (CoEvo-Mem): Designed dense/sparse query rewriting with a prior-guided residual router, alternating router updates and memory graph evolution to resolve non-stationarity—achieving SOTA across 7 open-source benchmarks including LoCoMo (81.71 Overall), BFCL, LiveCodeBench, GPQA Diamond, and MMMU Pro.",
+        "Distributed Post-Training (FSDP + RLHF): Built an FSDP-based RLHF and process-reward post-training pipeline for compact Qwen models targeting query rewriting, reranking, and multi-hop reasoning, outperforming Qwen-Plus API by +3.0pp Recall on MTEB (with simultaneous NDCG/MRR gains).",
         "High-Impact Publications: First-authored CoEvo-Mem (AAAI 2027, CCF-A), SAGA, and ReasonSTL (4B local model surpassing GPT-5.4 & Claude-Opus-4.7), and co-first-authored VideoEvolve (SOTA across 6 long-video benchmarks)."
       ]
     },
