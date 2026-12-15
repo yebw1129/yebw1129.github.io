@@ -16,7 +16,7 @@ window.SITE_DATA = {
     advisor: {
       nameZh: "殷翔教授（自动化与感知学院副院长）",
       nameEn: "Prof. Xiang Yin (Vice Dean, School of Automation and Intelligent Sensing)",
-      url: "https://automation.sjtu.edu.cn/"
+      url: "https://xiangyin.sjtu.edu.cn/cn.html"
     },
     location: "Shanghai, China",
     statusBadgeZh: "2026-2027 春招求职中 · 算法研究 / LLM Agent / 具身智能",
@@ -285,9 +285,7 @@ window.SITE_DATA = {
       highlightEn: "EI Conf. · IEEE RAS Flagship Conference",
       tldrZh: "面向带优先级与顺序约束的多智能体时序逻辑任务分配与规划问题，提出兼顾团队 LTL 规范与个体目标顺序约束的高效求解框架。",
       tldrEn: "Addresses multi-agent LTL task planning under explicit agent-level objective ordering constraints, providing a tractable synthesis framework for priority-aware team coordination.",
-      links: {
-        paper: "https://ieeexplore.ieee.org/"
-      },
+      links: {},
       bibtex: `@inproceedings{ye2024prioritize,
   title={Prioritize Team Actions: Multi-Agent Temporal Logic Task Planning with Ordering Constraints},
   author={Ye, Bowen and Zhao, Jianing and Li, Shaoyuan and Yin, Xiang},
