@@ -16,12 +16,25 @@
       labelPhone: "电话",
       labelWechat: "微信",
       viewPubs: "浏览代表论文 ↓",
+      spotAcmmm: "CCF-A 会议 & 期刊 · MLLM & VLM",
+      spotBytedance: "前沿领域人才计划 · Online Memory",
       secAbout: "个人简介",
       secResearch: "核心研究方向",
       secPubs: "学术论文（含主图与主表展示）",
       secExp: "研究与实习经历",
       secHonors: "教育背景、荣誉与技术栈",
+      filterAll: "全部 (14)",
+      filterFeatured: "代表作 · 含主图主表 (10)",
+      filterFirst: "第一作者 / 共一 (10)",
+      panelEdu: "🎓 教育背景 Education",
+      panelSkills: "🛠️ 技术栈 Technical Stack",
+      panelHonors: "🏆 荣誉奖项 Honors & Awards",
+      serviceTitle: "社会实践与学生工作",
+      serviceDesc: "上海交通大学电院青志队外联部成员（前） · 电院星火计划组织部成员（前）",
+      copyBibtex: "复制 BibTeX",
       searchPlaceholder: "搜索论文标题、会议或关键词...",
+      noMatch: "未找到匹配的论文，请尝试更换筛选条件或关键词。",
+      zoomHint: "🔍 点击放大",
       showArtifacts: "展开主图 / 主表",
       hideArtifacts: "收起主图 / 主表",
       copiedEmail: "已复制邮箱：",
@@ -39,12 +52,25 @@
       labelPhone: "Phone",
       labelWechat: "WeChat",
       viewPubs: "Selected Papers ↓",
+      spotAcmmm: "CCF-A Conf. & Journal · MLLM & VLM",
+      spotBytedance: "Frontier Tech Talent Program · Online Memory",
       secAbout: "Biography",
       secResearch: "Research Pillars",
       secPubs: "Publications (with Main Figures & Tables)",
       secExp: "Research & Industry Experience",
       secHonors: "Education, Honors & Skills",
+      filterAll: "All (14)",
+      filterFeatured: "Featured · Figure & Table (10)",
+      filterFirst: "First / Co-First Author (10)",
+      panelEdu: "🎓 Education",
+      panelSkills: "🛠️ Technical Stack",
+      panelHonors: "🏆 Honors & Awards",
+      serviceTitle: "Campus Service & Outreach",
+      serviceDesc: "Former External Relations Member, SJTU SEIEE Volunteer Corps · Former Organizer, Spark Program",
+      copyBibtex: "Copy BibTeX",
       searchPlaceholder: "Search title, venue, or keyword...",
+      noMatch: "No matching publications found. Try another filter or keyword.",
+      zoomHint: "🔍 Click to zoom",
       showArtifacts: "Show Figure & Table",
       hideArtifacts: "Hide Figure & Table",
       copiedEmail: "Copied email: ",
@@ -63,7 +89,8 @@
 
   function renderProfile() {
     const p = data.profile;
-    document.getElementById("hero-status").textContent = p.statusBadge;
+    document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+    document.getElementById("hero-status").textContent = currentLang === "zh" ? p.statusBadgeZh : p.statusBadgeEn;
     document.getElementById("hero-name-main").textContent = currentLang === "zh" ? p.nameZh : p.nameEn;
     document.getElementById("hero-name-sub").textContent = currentLang === "zh" ? p.nameEn : p.nameZh;
     document.getElementById("hero-role").textContent = currentLang === "zh" ? p.roleZh : p.roleEn;
@@ -98,7 +125,7 @@
       <div class="metric-card">
         <div class="metric-val">${m.value}</div>
         <div class="metric-label">${currentLang === "zh" ? m.labelZh : m.labelEn}</div>
-        <div class="metric-sub">${m.sub}</div>
+        <div class="metric-sub">${currentLang === "zh" ? m.subZh : m.subEn}</div>
       </div>`
       )
       .join("");
@@ -110,9 +137,9 @@
       .map(
         (r) => `
       <article class="research-card" data-area="${r.id}">
-        <span class="en-sub">${r.titleEn}</span>
-        <h3>${r.titleZh}</h3>
-        <p>${r.descZh}</p>
+        <span class="en-sub">${currentLang === "zh" ? r.titleEn : r.id.toUpperCase()}</span>
+        <h3>${currentLang === "zh" ? r.titleZh : r.titleEn}</h3>
+        <p>${currentLang === "zh" ? r.descZh : r.descEn}</p>
         <div class="tag-row">
           ${r.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
         </div>
@@ -138,111 +165,113 @@
       if (currentFilter === "first" && !["First Author", "Co-First Author"].includes(pub.role)) return false;
       if (["agent", "robotics", "driving"].includes(currentFilter) && pub.category !== currentFilter) return false;
       if (q) {
-        const hay = `${pub.title} ${pub.venue} ${pub.tldrZh} ${pub.highlight}`.toLowerCase();
+        const hay = `${pub.title} ${pub.venue} ${pub.tldrZh} ${pub.tldrEn} ${pub.highlightZh} ${pub.highlightEn}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
     if (!filtered.length) {
-      list.innerHTML = `<div class="about-card">未找到匹配的论文，请尝试更换筛选条件或关键词。</div>`;
+      list.innerHTML = `<div class="about-card">${i18n[currentLang].noMatch}</div>`;
       return;
     }
 
     const renderCard = (pub) => {
-        const hasArtifacts = Boolean(pub.mainFigure || pub.mainTable);
-        const primaryUrl = pub.links?.paper || pub.links?.arxiv || "#";
+      const hasArtifacts = Boolean(pub.mainFigure || pub.mainTable);
+      const primaryUrl = pub.links?.paper || pub.links?.arxiv || "#";
+      const highlightText = currentLang === "zh" ? pub.highlightZh : pub.highlightEn;
+      const tldrText = currentLang === "zh" ? pub.tldrZh : pub.tldrEn;
 
-        const linkBtns = [];
-        if (pub.links?.paper) {
-          linkBtns.push(`<a class="pub-btn" href="${pub.links.paper}" target="_blank" rel="noopener">📄 Paper ↗</a>`);
-        }
-        if (pub.links?.arxiv) {
-          linkBtns.push(`<a class="pub-btn" href="${pub.links.arxiv}" target="_blank" rel="noopener">📑 arXiv ↗</a>`);
-        }
-        if (pub.links?.code) {
-          linkBtns.push(`<a class="pub-btn" href="${pub.links.code}" target="_blank" rel="noopener">💻 Code ↗</a>`);
-        }
-        if (pub.links?.project) {
-          linkBtns.push(`<a class="pub-btn" href="${pub.links.project}" target="_blank" rel="noopener">🌐 Project ↗</a>`);
-        }
-        if (pub.bibtex) {
-          linkBtns.push(`<button class="pub-btn btn-bib" data-id="${pub.id}">❝ BibTeX</button>`);
-        }
-        if (hasArtifacts) {
-          linkBtns.push(
-            `<button class="pub-btn toggle-artifacts" data-id="${pub.id}">${i18n[currentLang].hideArtifacts}</button>`
-          );
-        }
+      const linkBtns = [];
+      if (pub.links?.paper) {
+        linkBtns.push(`<a class="pub-btn" href="${pub.links.paper}" target="_blank" rel="noopener">📄 Paper ↗</a>`);
+      }
+      if (pub.links?.arxiv) {
+        linkBtns.push(`<a class="pub-btn" href="${pub.links.arxiv}" target="_blank" rel="noopener">📑 arXiv ↗</a>`);
+      }
+      if (pub.links?.code) {
+        linkBtns.push(`<a class="pub-btn" href="${pub.links.code}" target="_blank" rel="noopener">💻 Code ↗</a>`);
+      }
+      if (pub.links?.project) {
+        linkBtns.push(`<a class="pub-btn" href="${pub.links.project}" target="_blank" rel="noopener">🌐 Project ↗</a>`);
+      }
+      if (pub.bibtex) {
+        linkBtns.push(`<button class="pub-btn btn-bib" data-id="${pub.id}">❝ BibTeX</button>`);
+      }
+      if (hasArtifacts) {
+        linkBtns.push(
+          `<button class="pub-btn toggle-artifacts" data-id="${pub.id}">${i18n[currentLang].hideArtifacts}</button>`
+        );
+      }
 
-        let artifactsHtml = "";
-        if (hasArtifacts) {
-          const figHtml = pub.mainFigure
-            ? `
-            <div class="artifact-box">
-              <div class="artifact-label">
-                <span>MAIN FIGURE</span>
-                <span class="zoom-hint" data-zoom-src="${pub.mainFigure.src}" data-zoom-cap="${pub.mainFigure.caption.replace(/"/g, "&quot;")}">🔍 点击放大</span>
-              </div>
-              <div class="figure-wrap" data-zoom-src="${pub.mainFigure.src}" data-zoom-cap="${pub.mainFigure.caption.replace(/"/g, "&quot;")}">
-                <img src="${pub.mainFigure.src}" alt="${pub.title} Main Figure" loading="lazy" />
-              </div>
-              <p class="artifact-caption">${pub.mainFigure.caption}</p>
-            </div>`
-            : "";
+      let artifactsHtml = "";
+      if (hasArtifacts) {
+        const figHtml = pub.mainFigure
+          ? `
+          <div class="artifact-box">
+            <div class="artifact-label">
+              <span>MAIN FIGURE</span>
+              <span class="zoom-hint" data-zoom-src="${pub.mainFigure.src}" data-zoom-cap="${pub.mainFigure.caption.replace(/"/g, "&quot;")}">${i18n[currentLang].zoomHint}</span>
+            </div>
+            <div class="figure-wrap" data-zoom-src="${pub.mainFigure.src}" data-zoom-cap="${pub.mainFigure.caption.replace(/"/g, "&quot;")}">
+              <img src="${pub.mainFigure.src}" alt="${pub.title} Main Figure" loading="lazy" />
+            </div>
+            <p class="artifact-caption">${pub.mainFigure.caption}</p>
+          </div>`
+          : "";
 
-          const tableHtml = pub.mainTable
-            ? `
-            <div class="artifact-box">
-              <div class="artifact-label">
-                <span>MAIN TABLE</span>
-                <span>Benchmark Results</span>
-              </div>
-              <div class="table-scroll">
-                <table class="academic-table">
-                  <thead>
-                    <tr>${pub.mainTable.headers.map((h) => `<th>${h}</th>`).join("")}</tr>
-                  </thead>
-                  <tbody>
-                    ${pub.mainTable.rows
-                      .map(
-                        (row, idx) => `
-                      <tr class="${idx === pub.mainTable.highlightRow ? "best-row" : ""}">
-                        ${row
-                          .map(
-                            (cell, cIdx) =>
-                              `<td class="${pub.mainTable.highlightLastCol && cIdx === row.length - 1 ? "best-col" : ""}">${cell}</td>`
-                          )
-                          .join("")}
-                      </tr>`
-                      )
-                      .join("")}
-                  </tbody>
-                </table>
-              </div>
-              <p class="artifact-caption">${pub.mainTable.caption}</p>
-            </div>`
-            : "";
+        const tableHtml = pub.mainTable
+          ? `
+          <div class="artifact-box">
+            <div class="artifact-label">
+              <span>MAIN TABLE</span>
+              <span>Benchmark Results</span>
+            </div>
+            <div class="table-scroll">
+              <table class="academic-table">
+                <thead>
+                  <tr>${pub.mainTable.headers.map((h) => `<th>${h}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${pub.mainTable.rows
+                    .map(
+                      (row, idx) => `
+                    <tr class="${idx === pub.mainTable.highlightRow ? "best-row" : ""}">
+                      ${row
+                        .map(
+                          (cell, cIdx) =>
+                            `<td class="${pub.mainTable.highlightLastCol && cIdx === row.length - 1 ? "best-col" : ""}">${cell}</td>`
+                        )
+                        .join("")}
+                    </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            <p class="artifact-caption">${pub.mainTable.caption}</p>
+          </div>`
+          : "";
 
-          artifactsHtml = `<div class="pub-artifacts" id="artifacts-${pub.id}">${figHtml}${tableHtml}</div>`;
-        }
+        artifactsHtml = `<div class="pub-artifacts" id="artifacts-${pub.id}">${figHtml}${tableHtml}</div>`;
+      }
 
-        return `
-        <article class="pub-card ${pub.featured ? "featured" : ""}">
-          <div class="pub-top-row">
-            <span class="venue-badge ${pub.venueTier}">${pub.venue}</span>
-            <span class="role-badge ${["First Author", "Co-First Author"].includes(pub.role) ? "" : "secondary"}">${pub.role}</span>
-            ${pub.highlight ? `<span class="highlight-chip">${pub.highlight}</span>` : ""}
-          </div>
-          <h3 class="pub-title">
-            <a href="${primaryUrl}" target="_blank" rel="noopener">${pub.title}</a>
-          </h3>
-          <div class="pub-authors">${pub.authors}</div>
-          <p class="pub-tldr">${pub.tldrZh}</p>
-          <div class="pub-actions">${linkBtns.join("")}</div>
-          ${artifactsHtml}
-        </article>`;
-      };
+      return `
+      <article class="pub-card ${pub.featured ? "featured" : ""}">
+        <div class="pub-top-row">
+          <span class="venue-badge ${pub.venueTier}">${pub.venue}</span>
+          <span class="role-badge ${["First Author", "Co-First Author"].includes(pub.role) ? "" : "secondary"}">${pub.role}</span>
+          ${highlightText ? `<span class="highlight-chip">${highlightText}</span>` : ""}
+        </div>
+        <h3 class="pub-title">
+          <a href="${primaryUrl}" target="_blank" rel="noopener">${pub.title}</a>
+        </h3>
+        <div class="pub-authors">${pub.authors}</div>
+        <p class="pub-tldr">${tldrText}</p>
+        <div class="pub-actions">${linkBtns.join("")}</div>
+        ${artifactsHtml}
+      </article>`;
+    };
 
     const accepted = filtered.filter((p) => p.status !== "Under Review");
     const underReview = filtered.filter((p) => p.status === "Under Review");
@@ -297,24 +326,29 @@
   function renderExperiences() {
     const container = document.getElementById("experience-timeline");
     container.innerHTML = data.experiences
-      .map(
-        (exp) => `
+      .map((exp) => {
+        const orgMain = currentLang === "zh" ? exp.orgZh : exp.orgEn;
+        const orgSub = currentLang === "zh" ? `<span class="exp-org-en">${exp.orgEn}</span>` : "";
+        const role = currentLang === "zh" ? exp.roleZh : exp.roleEn;
+        const impacts = currentLang === "zh" ? exp.impactZh : exp.impactEn;
+        const bullets = currentLang === "zh" ? exp.bulletsZh : exp.bulletsEn;
+        return `
       <article class="exp-card">
         <div class="exp-header">
           <div>
-            <div class="exp-org">${exp.org}<span class="exp-org-en">${exp.orgEn}</span></div>
-            <div class="exp-role">${exp.role}</div>
+            <div class="exp-org">${orgMain}${orgSub}</div>
+            <div class="exp-role">${role}</div>
           </div>
           <span class="exp-period">${exp.period}</span>
         </div>
         <div class="exp-impact">
-          ${exp.impact.map((i) => `<span class="impact-pill">${i}</span>`).join("")}
+          ${impacts.map((i) => `<span class="impact-pill">${i}</span>`).join("")}
         </div>
         <ul class="exp-bullets">
-          ${exp.bullets.map((b) => `<li>${b}</li>`).join("")}
+          ${bullets.map((b) => `<li>${b}</li>`).join("")}
         </ul>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
   }
 
@@ -323,24 +357,26 @@
       .map(
         (e) => `
       <div class="edu-item">
-        <div class="edu-school">${e.school}</div>
-        <div class="edu-degree">${e.degree}</div>
-        <div class="edu-meta">${e.period} · ${e.detail}</div>
+        <div class="edu-school">${currentLang === "zh" ? e.schoolZh : e.schoolEn}</div>
+        <div class="edu-degree">${currentLang === "zh" ? e.degreeZh : e.degreeEn}</div>
+        <div class="edu-meta">${currentLang === "zh" ? e.periodZh : e.periodEn} · ${currentLang === "zh" ? e.detailZh : e.detailEn}</div>
       </div>`
       )
       .join("");
 
     document.getElementById("honors-list").innerHTML = data.honors
-      .map(
-        (h) => `
+      .map((h) => {
+        const title = currentLang === "zh" ? h.titleZh : h.titleEn;
+        const ratio = currentLang === "zh" ? h.ratioZh : h.ratioEn;
+        return `
       <div class="honor-item ${h.tier}">
         <div class="honor-main">
-          <span class="honor-title">${h.title}</span>
-          ${h.ratio ? `<span class="honor-ratio ${h.tier}">${h.ratio}</span>` : ""}
+          <span class="honor-title">${title}</span>
+          ${ratio ? `<span class="honor-ratio ${h.tier}">${ratio}</span>` : ""}
         </div>
         <span class="honor-sub">${h.year}</span>
-      </div>`
-      )
+      </div>`;
+      })
       .join("");
 
     const sk = data.skills;
@@ -471,15 +507,10 @@
     e.target.textContent = currentLang === "zh" ? "EN" : "中";
     renderProfile();
     renderMetrics();
+    renderResearchAreas();
     renderPublications();
-  });
-
-  document.getElementById("theme-toggle").addEventListener("click", () => {
-    const html = document.documentElement;
-    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    document.getElementById("theme-icon-sun").style.display = next === "light" ? "block" : "none";
-    document.getElementById("theme-icon-moon").style.display = next === "dark" ? "block" : "none";
+    renderExperiences();
+    renderEduHonorsSkills();
   });
 
   // Modal closing
@@ -498,6 +529,14 @@
   document.getElementById("bibtex-copy").addEventListener("click", () => {
     navigator.clipboard?.writeText(currentBibtex);
     showToast(i18n[currentLang].copiedBibtex);
+  });
+
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const html = document.documentElement;
+    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    document.getElementById("theme-icon-sun").style.display = next === "light" ? "block" : "none";
+    document.getElementById("theme-icon-moon").style.display = next === "dark" ? "block" : "none";
   });
 
   // Init
