@@ -17,7 +17,7 @@
       labelWechat: "微信",
       viewPubs: "浏览代表论文 ↓",
       spotAcmmm: "CCF-A 会议 & 期刊 · MLLM & VLM",
-      spotBytedance: "前沿领域人才计划 · Online Memory",
+      spotBytedance: "前沿技术领域人才计划 · Online Memory",
       secAbout: "个人简介",
       secResearch: "核心研究方向",
       secPubs: "学术论文（含主图与主表展示）",
