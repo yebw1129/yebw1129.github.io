@@ -330,6 +330,7 @@
         const orgMain = currentLang === "zh" ? exp.orgZh : exp.orgEn;
         const orgSub = currentLang === "zh" ? `<span class="exp-org-en">${exp.orgEn}</span>` : "";
         const role = currentLang === "zh" ? exp.roleZh : exp.roleEn;
+        const period = currentLang === "zh" ? (exp.periodZh || exp.period) : (exp.periodEn || exp.period);
         const impacts = currentLang === "zh" ? exp.impactZh : exp.impactEn;
         const bullets = currentLang === "zh" ? exp.bulletsZh : exp.bulletsEn;
         return `
@@ -339,7 +340,7 @@
             <div class="exp-org">${orgMain}${orgSub}</div>
             <div class="exp-role">${role}</div>
           </div>
-          <span class="exp-period">${exp.period}</span>
+          <span class="exp-period">${period}</span>
         </div>
         <div class="exp-impact">
           ${impacts.map((i) => `<span class="impact-pill">${i}</span>`).join("")}
