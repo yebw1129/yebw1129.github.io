@@ -1,0 +1,651 @@
+/**
+ * 叶博文 (Bowen Ye) 个人学术与春招主页配置文件
+ * ---------------------------------------------------------
+ * 已自动接入 arXiv 真实论文链接、论文原文截取的高清主图 (figures/*.png)
+ * 以及论文原文 Main Table 真实实验数据。
+ */
+
+window.SITE_DATA = {
+  profile: {
+    nameZh: "叶博文",
+    nameEn: "Bowen Ye",
+    roleZh: "上海交通大学 · 控制科学与工程 硕士研究生",
+    roleEn: "M.S. Student in Control Science & Engineering, Shanghai Jiao Tong University",
+    taglineZh: "研究聚焦 LLM Agent 记忆与进化、具身智能与形式化规划（STL/LTL）、自动驾驶自回归决策",
+    taglineEn: "Researching LLM Agent Memory & Evolution, Embodied AI & Formal Planning (STL/LTL), and Autoregressive Driving",
+    advisor: {
+      nameZh: "殷翔 教授（副院长）",
+      nameEn: "Prof. Xiang Yin",
+      url: "https://automation.sjtu.edu.cn/"
+    },
+    location: "Shanghai, China",
+    statusBadge: "2026-2027 春招求职中 · 算法研究 / LLM Agent / 具身智能",
+    email: "yebowen1025@sjtu.edu.cn",
+    phone: "+86 13625716432",
+    wechat: "13625716432",
+    github: "",
+    scholar: "https://scholar.google.com/citations?user=4BQibEgAAAAJ&hl=zh-CN",
+    resumeUrl: "#resume-placeholder",
+    bioZh: [
+      "我目前就读于上海交通大学控制科学与工程系攻读硕士学位（预计 2028.03 毕业），师从殷翔教授；本科毕业于上海交通大学自动化（IEEE 试点班）与数学与应用数学理工双学位（排名 2/31，2025 届自感学院本科生毕业典礼学生代表发言）。",
+      "我的研究横跨大语言模型智能体（LLM Agent 记忆架构、协同进化与多智能体社会）、形式化方法与机器人规划（Signal/Linear Temporal Logic）以及自动驾驶离散化自回归规划。目前以第一作者身份在 AAAI、ICRA、IFAC、CASE 等国际顶会录用论文 6 篇（另有 2 篇一作在投），并在 NeurIPS、ACM MM、IEEE TMM、NAHS 等顶级会议与期刊发表多篇合作论文。",
+      "在工业界与顶尖研究机构方面，我先后在字节跳动（前沿领域人才计划，原筋斗云计划）、阿里云智能存储团队、上海期智研究院（PI：赵行）及中国电信人工智能研究院（TeleAI）担任研究实习生，具备从前沿算法创新、FSDP/RLHF 分布式后训练到高并发线上系统落地的全链路科研与工程经验。"
+    ],
+    bioEn: [
+      "I am a Master's student in Control Science and Engineering at Shanghai Jiao Tong University (SJTU), advised by Prof. Xiang Yin. Previously, I earned dual Bachelor's degrees in Automation (IEEE Honor Class) and Mathematics & Applied Mathematics at SJTU (Rank 2/31, Valedictorian Speaker of Class 2025).",
+      "My research spans LLM Agent Memory & Co-Evolution, Formal Methods for Robotics Planning (STL/LTL), and Discrete-token Autoregressive Planning for Autonomous Driving. I have published 10+ papers across AAAI, NeurIPS, ICRA, ACM MM, IEEE TMM, IFAC, and CASE.",
+      "I have conducted research internships at ByteDance (Frontier Tech Talent Program, formerly Jindouyun Plan), Alibaba Cloud, Shanghai Qi Zhi Institute (PI: Hang Zhao), and China Telecom AI Research (TeleAI), bridging foundational research with large-scale RLHF training and online production systems."
+    ]
+  },
+
+  metrics: [
+    { value: "14", labelZh: "学术论文（10 篇一作/共一）", labelEn: "Publications (10 First / Co-First)", sub: "CCF-A ×5 · ICRA (CCF-B) · IFAC ×2 · CASE" },
+    { value: "Top 10%", labelZh: "上交本硕学业成绩", labelEn: "SJTU B.S. & M.S. Ranking", sub: "硕士 3.89/4.0 · 本科双学位 3.97/4.3 (2/31)" },
+    { value: "4", labelZh: "顶尖机构研究实习", labelEn: "Research Internships", sub: "字节前沿人才计划 · 阿里云 · 期智 · TeleAI" },
+    { value: "10+", labelZh: "荣誉与专项奖学金", labelEn: "Honors & Scholarships", sub: "国奖 · 校长奖 · ABB 杜曼 · 优秀毕业生" }
+  ],
+
+  researchAreas: [
+    {
+      id: "agent",
+      icon: "brain",
+      titleZh: "LLM Agent 记忆与进化",
+      titleEn: "LLM Agent Memory & Evolution",
+      descZh: "探索基于 DAG 的多维记忆组织、检索策略与记忆库协同优化（RLHF/FSDP 后训练），以及多智能体社会中的遗传、经验与文化演化机制。",
+      tags: ["DAG Memory", "Hybrid Retrieval", "RLHF / FSDP", "Agent Societies"]
+    },
+    {
+      id: "robotics",
+      icon: "cpu",
+      titleZh: "机器人形式化规划与具身智能",
+      titleEn: "Formal Planning (STL/LTL) & Embodied AI",
+      descZh: "融合信号/线性时序逻辑（STL/LTL）、共形预测、超性质验证与自然语言推理，实现面向复杂长程任务的安全端到端感知-规划闭环。",
+      tags: ["Signal Temporal Logic", "LTL Planning", "Conformal Prediction", "Embodied AI"]
+    },
+    {
+      id: "driving",
+      icon: "layers",
+      titleZh: "自动驾驶与多模态大模型",
+      titleEn: "Autonomous Driving & MLLMs",
+      descZh: "研究基于离散 Token 与离线强化学习的自回归轨迹规划器，以及视觉-语言模型在测试时自适应与空间-频域视觉锚定中的鲁棒性提升。",
+      tags: ["Autoregressive Planner", "Offline RL", "MLLM", "Test-Time Adaptation"]
+    }
+  ],
+
+  publications: [
+    {
+      id: "coevo-mem",
+      title: "CoEvo-Mem: Co-Evolving Retrieval Policy and Memory Bank for LLM Agents",
+      authors: "<strong>Bowen Ye</strong>, Yongchao Xu, Zhijian Li, Xiang Yin, Junkai Ma, Wenzhao Li",
+      venue: "AAAI 2027 · CCF-A",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "First Author",
+      category: "agent",
+      featured: true,
+      highlight: "CCF-A 人工智能顶会 · All 6 Benchmarks SOTA · LoCoMo 81.71",
+      tldrZh: "提出面向 LLM Agent 的类型化关系记忆图（Dense/Sparse/Time）与先验引导残差路由器协同进化框架，通过交替优化 Router 与 Memory Bank 打破非平稳性，在 OS 交互、代码、多模态、科学问答、工具调用及长程对话记忆任务上全面 SOTA。",
+      links: {
+        paper: "https://arxiv.org/pdf/2608.01739.pdf",
+        arxiv: "https://arxiv.org/abs/2608.01739"
+      },
+      mainFigure: {
+        src: "figures/coevo-mem.png",
+        caption: "Figure 2: Overview of CoEvo-Mem. Route-specialized retrieval and relational memory evolution form a closed feedback loop and are co-adapted through alternating training phases."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2608.01739): Performance comparison across six diverse agent benchmarks (mean ± std). CoEvo-Mem achieves the highest score in all settings, plus 81.71 Overall on LoCoMo QA.",
+        headers: ["Benchmark", "No Mem.", "RAG", "Mem0", "MemRL", "MemQ", "Ours"],
+        rows: [
+          ["LLAB (4o-mini)", "66.89", "68.89", "70.00", "74.44", "74.67", "76.00±0.82"],
+          ["LiveCodeBench", "44.76", "50.48", "47.62", "45.71", "51.43", "55.24±1.34"],
+          ["MMMU Pro", "48.46", "53.76", "49.90", "53.66", "54.43", "55.49±1.27"],
+          ["GPQA Diamond", "47.50", "58.33", "58.33", "60.83", "60.83", "68.33±3.11"],
+          ["BFCL (Non-Think)", "33.67", "35.33", "35.00", "39.00", "37.33", "45.33±2.05"],
+          ["BFCL (Thinking)", "56.71", "55.45", "54.79", "60.07", "62.38", "64.69±0.93"]
+        ],
+        highlightRow: -1,
+        highlightLastCol: true
+      },
+      bibtex: `@inproceedings{ye2027coevomem,
+  title={CoEvo-Mem: Co-Evolving Retrieval Policy and Memory Bank for LLM Agents},
+  author={Ye, Bowen and Xu, Yongchao and Li, Zhijian and Yin, Xiang and Ma, Junkai and Li, Wenzhao},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year={2027},
+  eprint={2608.01739},
+  archivePrefix={arXiv}
+}`
+    },
+    {
+      id: "trievo",
+      title: "TriEvo: How Heredity, Experience and Culture Shape Evolution in LLM Agent Societies",
+      authors: "<strong>Bowen Ye</strong> (Sole Author)",
+      venue: "AAAI 2027 · CCF-A",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "First Author",
+      category: "agent",
+      featured: true,
+      highlight: "CCF-A 人工智能顶会 · Sole Author · 4,500 Simulated Generations",
+      tldrZh: "提出可控多代智能体社会演化框架 TriEvo，在固定大模型权重下显式分离可遗传性格向量（Soul / OCEAN）、代内可重置交互记忆（Memory）与跨代文化传播规则（Strategy）；在 4 个大模型后端与 4,500 代社会困境实验中验证了三通道配置及血缘配对对群体适应度与人格演化的关键影响。",
+      links: {
+        paper: "papers/trievo.pdf"
+      },
+      mainFigure: {
+        src: "figures/trievo.png",
+        caption: "Figure 2: Overview of the TriEvo framework and agent–environment interactions across generations (Soul heredity, within-lifetime Memory, and culturally transmitted Strategy)."
+      },
+      mainTable: {
+        caption: "Table 2: Channel interventions (CF Loss %) and lineage shuffling (Openness change ΔO) in Stag Hunt across 4 LLM backends (n = 5 matched seeds each). Full exceeds Shuffle in 20/20 pairs (p = 1.91×10⁻⁶).",
+        headers: ["Backend", "No Soul Loss", "No Mem. Loss", "No Strat. Loss", "Full ΔO", "Shuffle ΔO"],
+        rows: [
+          ["Qwen2.5-3B", "31.4 ± 5.8%", "33.9 ± 7.1%", "49.1 ± 6.4%", "+0.044 ± 0.115", "−0.122 ± 0.078"],
+          ["GLM-5.2", "67.1 ± 8.3%", "17.1 ± 6.0%", "7.1 ± 3.2%", "+0.175 ± 0.180", "−0.265 ± 0.200"],
+          ["Qwen3-4B", "28.0 ± 4.9%", "−34.7 ± 8.2%", "23.5 ± 5.5%", "+0.388 ± 0.220", "−0.161 ± 0.250"],
+          ["DeepSeek-V4-Flash", "9.0 ± 3.1%", "−6.0 ± 2.4%", "32.7 ± 6.8%", "+0.210 ± 0.120", "+0.026 ± 0.100"]
+        ],
+        highlightRow: -1
+      },
+      bibtex: `@inproceedings{ye2027trievo,
+  title={TriEvo: How Heredity, Experience and Culture Shape Evolution in LLM Agent Societies},
+  author={Ye, Bowen},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year={2027}
+}`
+    },
+    {
+      id: "bridging-stl",
+      title: "Bridging Perception and Planning: Towards End-to-End Planning for Signal Temporal Logic Tasks",
+      authors: "<strong>Bowen Ye</strong>, et al.",
+      venue: "ICRA 2026 · CCF-B",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "First Author",
+      category: "robotics",
+      featured: true,
+      highlight: "CCF-B 机器人与控制领域顶会 · All (ID) 88.00% (+10.12pp)",
+      tldrZh: "提出结构感知混合专家模型（S-MSP）与端到端感知-规划架构，将复杂信号时序逻辑（STL）公式解析为带时间区间的子任务 Token 并路由至算子专家，直接从原始图像生成满足时序逻辑约束的安全轨迹。",
+      links: {
+        paper: "https://arxiv.org/pdf/2509.12813.pdf",
+        arxiv: "https://arxiv.org/abs/2509.12813"
+      },
+      mainFigure: {
+        src: "figures/icra-stl.png",
+        caption: "Fig. 1: The Overall Architecture of Model (S-MSP). Multi-view image tokens, pose/region context, and AST-encoded STL operator tokens guide an MoE autoregressive trajectory decoder."
+      },
+      mainTable: {
+        caption: "Table I (arXiv:2509.12813): Success rate (%) on ID subsets and aggregated OOD scenes.",
+        headers: ["Method", "single-F", "single-G", "only-AND", "only-OR", "All (ID)", "OOD-3"],
+        rows: [
+          ["Baseline (no-MoE)", "72.75", "60.75", "61.25", "64.88", "61.50", "12.62"],
+          ["Ours (S-MSP)", "77.75", "77.00", "63.50", "79.00", "71.00", "14.00"],
+          ["Baseline + TSP", "90.88", "79.00", "77.75", "82.25", "77.88", "19.25"],
+          ["Ours (S-MSP) + TSP", "89.00", "90.00", "85.83", "93.00", "88.00", "23.00"]
+        ],
+        highlightRow: 3
+      },
+      bibtex: `@inproceedings{ye2026bridging,
+  title={Bridging Perception and Planning: Towards End-to-End Planning for Signal Temporal Logic Tasks},
+  author={Ye, Bowen and others},
+  booktitle={IEEE International Conference on Robotics and Automation (ICRA)},
+  year={2026},
+  eprint={2509.12813},
+  archivePrefix={arXiv}
+}`
+    },
+    {
+      id: "ifac-stem",
+      title: "STEM: Self-Triggered Predictive Monitoring for Dynamical Systems using Conformal Predictions",
+      authors: "<strong>Bowen Ye</strong>, Jianing Zhao, Junyue Huang, Shaoyuan Li, Xiang Yin",
+      venue: "IFAC World Congress 2026 · EI",
+      venueTier: "conf",
+      status: "Accepted",
+      role: "First Author",
+      category: "robotics",
+      featured: false,
+      highlight: "EI 会议 · 控制领域顶会（三年一届）· Model-Free Conformal Prediction",
+      tldrZh: "提出无模型自触发预测监控框架 STEM，结合共形预测（1-α 有限样本安全覆盖保证）与 f-散度分布偏移鲁棒化，在毫秒级延迟下大幅减少观测触发频率。",
+      links: {},
+      bibtex: `@inproceedings{ye2026stem,
+  title={STEM: Self-Triggered Predictive Monitoring for Dynamical Systems using Conformal Predictions},
+  author={Ye, Bowen and Zhao, Jianing and Huang, Junyue and Li, Shaoyuan and Yin, Xiang},
+  booktitle={23rd IFAC World Congress},
+  year={2026}
+}`
+    },
+    {
+      id: "ifac-influential",
+      title: "Let Others Help You: Influential Planning for Multi-Agent Systems under Temporal Logic Tasks",
+      authors: "<strong>Bowen Ye</strong>, Yingzhu Wang, Jianing Zhao, Xiang Yin",
+      venue: "IFAC World Congress 2026 · EI",
+      venueTier: "conf",
+      status: "Accepted",
+      role: "First Author",
+      category: "robotics",
+      featured: false,
+      highlight: "EI 会议 · 控制领域顶会（三年一届）· Multi-Agent scLTL",
+      tldrZh: "研究多智能体 co-safe LTL 任务下的影响力规划（Influential Planning），领导者无需直接控制跟随者即可通过战略引导其理性响应，自然保障系统级时序任务完成。",
+      links: {},
+      bibtex: `@inproceedings{ye2026let,
+  title={Let Others Help You: Influential Planning for Multi-Agent Systems under Temporal Logic Tasks},
+  author={Ye, Bowen and Wang, Yingzhu and Zhao, Jianing and Yin, Xiang},
+  booktitle={23rd IFAC World Congress},
+  year={2026}
+}`
+    },
+    {
+      id: "case-2024",
+      title: "Prioritize Team Actions: Multi-Agent Temporal Logic Task Planning with Ordering Constraints",
+      authors: "<strong>Bowen Ye</strong>, Jianing Zhao, Shaoyuan Li, Xiang Yin",
+      venue: "IEEE CASE 2024 · EI",
+      venueTier: "conf",
+      status: "Published",
+      role: "First Author",
+      category: "robotics",
+      featured: false,
+      highlight: "EI 会议 · IEEE RAS 三大旗舰会议之一",
+      tldrZh: "面向带优先级与顺序约束的多智能体时序逻辑任务分配与规划问题，提出兼顾团队 LTL 规范与个体目标顺序约束的高效求解框架。",
+      links: {
+        paper: "https://ieeexplore.ieee.org/"
+      },
+      bibtex: `@inproceedings{ye2024prioritize,
+  title={Prioritize Team Actions: Multi-Agent Temporal Logic Task Planning with Ordering Constraints},
+  author={Ye, Bowen and Zhao, Jianing and Li, Shaoyuan and Yin, Xiang},
+  booktitle={IEEE International Conference on Automation Science and Engineering (CASE)},
+  year={2024}
+}`
+    },
+    {
+      id: "neurips-ltl",
+      title: "Coherence-Aware Transition-Intent Fusion for Co-Safe LTL Planning under Uncertain Semantic Maps",
+      authors: "Junyue Huang, <strong>Bowen Ye</strong> (Second Author), Xiang Yin",
+      venue: "NeurIPS 2027 · CCF-A",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "Second Author",
+      category: "robotics",
+      featured: true,
+      highlight: "CCF-A 人工智能顶会 · Success 97.5% vs TOAPP* 45.1% · Timeout 1.8%",
+      tldrZh: "面向不确定语义地图下的 co-safe LTL 任务规划，提出一致性感知状态转移-意图融合在线规划器：利用有限 Top-K 意图抽象保留自动机相关的语义不确定性，并通过基于近期物理进展的 KL 正则化在线校准解决多意图冲突与停滞问题。",
+      links: {
+        paper: "papers/coherence-ltl.pdf"
+      },
+      mainFigure: {
+        src: "figures/coherence-ltl.png",
+        caption: "Figure 1: Schematic of Coherence-Aware Transition-Intent Fusion — (A) static-view semantic belief, (B) feasible DFA transition intents, (C) risk-gated Dijkstra fields, and (D) KL-regularized coherence calibration."
+      },
+      mainTable: {
+        caption: "Table 4: Base-observer main baseline comparison under static-view correlated sensing (437 feasible episodes). S: Success, V: Violation, T: Timeout.",
+        headers: ["Method", "N", "Success (S)↑", "Violation (V)↓", "Timeout (T)↓", "Success Steps"],
+        rows: [
+          ["TOAPP*", "437", "0.451", "0.014", "0.535", "35.70"],
+          ["Single (K = 1)", "437", "0.927", "0.018", "0.055", "57.48"],
+          ["Raw Fusion (K = 4)", "437", "0.954", "0.002", "0.043", "58.97"],
+          ["CoherenceAware Fusion (K = 4)", "437", "0.975", "0.007", "0.018", "57.15"]
+        ],
+        highlightRow: 3
+      },
+      bibtex: `@inproceedings{huang2027coherence,
+  title={Coherence-Aware Transition-Intent Fusion for Co-Safe LTL Planning under Uncertain Semantic Maps},
+  author={Huang, Junyue and Ye, Bowen and Yin, Xiang},
+  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
+  year={2027}
+}`
+    },
+    {
+      id: "acmmm-mllm",
+      title: "Mitigating Visual Degradation in MLLMs via Spatial-Spectral Visual Anchor Learning",
+      authors: "Qianlong Yang, <strong>Bowen Ye</strong> (Second Author), et al.",
+      venue: "ACM MM 2026 · CCF-A",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "Second Author",
+      category: "driving",
+      featured: true,
+      highlight: "CCF-A 多模态顶会 · CV-Bench +6.47% · MMVP +7.86%",
+      tldrZh: "提出空间-频域视觉锚点学习（SSVAL）与视觉锚点提示注入（VAPI），在多模态大语言模型中间层引入空间与频域（FFT）双重表示对齐，有效缓解指令微调导致的视觉信息退化。",
+      links: {
+        paper: "https://arxiv.org/pdf/2608.01635.pdf",
+        arxiv: "https://arxiv.org/abs/2608.01635"
+      },
+      mainFigure: {
+        src: "figures/ssval-acmmm.png",
+        caption: "Figure 3: Overview of SSVAL framework. Visual prompts combined with stride-sampled VFM features inject visual prior knowledge, paired with spatial and frequency-domain alignment in intermediate LLM layers."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2608.01635): Comparison on six multimodal benchmarks across CLIP & SigLIP2 + Qwen2.5-7B.",
+        headers: ["Method (Backbone)", "CV-Bench²ᴰ", "MMVP", "MMStar", "MME", "POPE", "MM-Bench"],
+        rows: [
+          ["Baseline (CLIP+7B)", "58.97%", "33.47%", "39.20%", "1743.56", "85.88%", "78.54%"],
+          ["SSVAL (CLIP+7B, Ours)", "65.44%", "41.33%", "40.93%", "1822.72", "86.10%", "79.65%"],
+          ["Baseline (SigLIP2+7B)", "69.82%", "52.67%", "43.73%", "1924.64", "88.53%", "82.01%"],
+          ["SSVAL (SigLIP2+7B, Ours)", "71.14%", "55.33%", "44.87%", "1950.21", "88.67%", "82.65%"]
+        ],
+        highlightRow: 3
+      },
+      bibtex: `@inproceedings{yang2026mitigating,
+  title={Mitigating Visual Degradation in MLLMs via Spatial-Spectral Visual Anchor Learning},
+  author={Yang, Qianlong and Ye, Bowen and others},
+  booktitle={Proceedings of the ACM International Conference on Multimedia (ACM MM)},
+  year={2026},
+  eprint={2608.01635},
+  archivePrefix={arXiv}
+}`
+    },
+    {
+      id: "nahs-hyper",
+      title: "Task and Motion Planning of Dynamic Systems using Hyperproperties for Signal Temporal Logics",
+      authors: "First Author, <strong>Bowen Ye</strong> (Second Author), et al.",
+      venue: "NAHS · SCI (IF 4.3)",
+      venueTier: "journal",
+      status: "Published",
+      role: "Second Author",
+      category: "robotics",
+      featured: false,
+      highlight: "Nonlinear Analysis: Hybrid Systems · 控制领域权威期刊 · HyperSTL",
+      tldrZh: "引入信号时序逻辑超性质（HyperSTL）同时规划多条执行轨迹集合，解决信息流安全、无歧义规划等动态系统任务与运动联合规划（TAMP）难题。",
+      links: {
+        paper: "https://arxiv.org/pdf/2509.02184.pdf",
+        arxiv: "https://arxiv.org/abs/2509.02184"
+      },
+      bibtex: `@article{ye2025hyperproperties,
+  title={Task and Motion Planning of Dynamic Systems using Hyperproperties for Signal Temporal Logics},
+  author={First Author and Ye, Bowen and others},
+  journal={Nonlinear Analysis: Hybrid Systems},
+  year={2026},
+  eprint={2509.02184},
+  archivePrefix={arXiv}
+}`
+    },
+    {
+      id: "tmm-vlm",
+      title: "Bidirectional Prototype-Reward Co-Evolution for Test-Time Adaptation of Vision-Language Models",
+      authors: "Co-authors, <strong>Bowen Ye</strong> (Fourth Author)",
+      venue: "IEEE TMM · CCF-A / SCI Q1",
+      venueTier: "journal",
+      status: "Published",
+      role: "Fourth Author",
+      category: "driving",
+      featured: true,
+      highlight: "CCF-A 类期刊 · SCI 1 区 · ImageNet OOD Avg 65.08% (ViT-B/16)",
+      tldrZh: "提出双向原型-奖励协同进化框架（BPRE），通过相似度、置信度与多样性三维质量奖励模块动态更新视觉原型，显著提升 CLIP 类视觉-语言模型在自然分布偏移下的测试时自适应鲁棒性。",
+      links: {
+        paper: "https://arxiv.org/pdf/2503.09394.pdf",
+        arxiv: "https://arxiv.org/abs/2503.09394"
+      },
+      mainFigure: {
+        src: "figures/bpre-tmm.png",
+        caption: "Fig. 3: Overview of the proposed BPRE framework. A multi-dimensional reward module (similarity, confidence, diversity) guides visual cache and prototype evolution for residual logit refinement."
+      },
+      mainTable: {
+        caption: "Table I (arXiv:2503.09394): Top-1 accuracy (%) under natural distribution shifts using CLIP-ViT-B/16.",
+        headers: ["Method", "ImageNet", "IN-A", "IN-V2", "IN-R", "IN-S", "OOD Avg"],
+        rows: [
+          ["CLIP-ViT-B/16 (ICML'21)", "66.73", "47.87", "60.86", "73.98", "46.09", "57.20"],
+          ["TPT (NeurIPS'22)", "68.98", "54.77", "63.45", "77.06", "47.94", "60.81"],
+          ["TDA (CVPR'24)", "69.51", "60.11", "64.67", "80.24", "50.54", "63.89"],
+          ["DPE (NeurIPS'24)", "71.91", "59.63", "65.44", "80.40", "52.26", "64.43"],
+          ["BPRE (Ours)", "72.22", "60.67", "65.50", "80.68", "53.45", "65.08"]
+        ],
+        highlightRow: 4
+      },
+      bibtex: `@article{bpre2025tmm,
+  title={Bidirectional Prototype-Reward Co-Evolution for Test-Time Adaptation of Vision-Language Models},
+  author={Others and Ye, Bowen},
+  journal={IEEE Transactions on Multimedia},
+  year={2026},
+  eprint={2503.09394},
+  archivePrefix={arXiv}
+}`
+    },
+    {
+      id: "saga",
+      title: "Principles that Guide, Actions that Inform: Agent Evolution via Knowledge Abstraction",
+      authors: "<strong>Bowen Ye</strong>, Yongchao Xu, Junkai Ma, Xiang Yin, Wenzhao Li",
+      venue: "Under Review · Preprint",
+      venueTier: "preprint",
+      status: "Under Review",
+      role: "First Author",
+      category: "agent",
+      featured: true,
+      highlight: "SAGA · ScienceWorld Avg 67.0 (Prompt) / 66.9 (SFT+GRPO) · SOTA",
+      tldrZh: "提出面向 LLM Agent 持续进化的经验驱动知识抽象框架 SAGA，将原始交互轨迹分层抽象为元描述、可复用策略与经验原则，形成「抽象构建—记忆检索指导—原则约束动作重采样」闭环，在 ScienceWorld（67.0 / 66.9）与 ALFWorld 上超越 GPT-5.1、Claude-4-Sonnet 及 StraTA 等强基线。",
+      links: {
+        paper: "https://arxiv.org/pdf/2610.06964.pdf",
+        arxiv: "https://arxiv.org/abs/2610.06964"
+      },
+      mainFigure: {
+        src: "figures/saga.png",
+        caption: "Figure 2: Overview of SAGA, illustrating the closed-loop evolving process from hierarchical experience abstraction (Trajectories → Meta Descriptions → Strategies → Principles) to knowledge-guided decision making and action regulation."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2610.06964): Main results on ScienceWorld across prompt-based (†) and training-based (*) paradigms.",
+        headers: ["Method", "Measure", "Test-Cond", "Find", "Chem-Mix", "Lifespan", "Avg. ↑"],
+        rows: [
+          ["GPT-5.1†", "32.1", "46.5", "41.8", "69.6", "38.3", "43.0"],
+          ["Claude-4-Sonnet†", "45.4", "54.7", "60.3", "45.6", "90.0", "57.4"],
+          ["Ours (Qwen3.8-Max)†", "55.9", "62.2", "68.0", "100.0", "100.0", "67.0"],
+          ["AgentGym-RL*", "24.5", "59.0", "65.9", "0.0", "66.7", "50.5"],
+          ["StraTA*", "55.7", "54.4", "78.6", "16.3", "100.0", "63.5"],
+          ["Ours (SFT+GRPO)*", "46.2", "63.6", "74.5", "69.6", "100.0", "66.9"]
+        ],
+        highlightRow: 5
+      },
+      bibtex: `@article{ye2026saga,
+  title={Principles that Guide, Actions that Inform: Agent Evolution via Knowledge Abstraction},
+  author={Ye, Bowen and Xu, Yongchao and Ma, Junkai and Yin, Xiang and Li, Wenzhao},
+  journal={arXiv preprint arXiv:2610.06964},
+  year={2026}
+}`
+    },
+    {
+      id: "videoevolve",
+      title: "VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding",
+      authors: "Yongchao Xu*, <strong>Bowen Ye*</strong> (Co-First Author), J. Gan, Junkai Ma, Wenzhao Li, S. Tao, Y. Wei, J. Liu",
+      venue: "Under Review · Preprint",
+      venueTier: "preprint",
+      status: "Under Review",
+      role: "Co-First Author",
+      category: "agent",
+      featured: true,
+      highlight: "Long Video Memory · VideoEvolve-8B SOTA Across All 6 Benchmarks (LVBench 58.9 / 76.7)",
+      tldrZh: "面向长视频理解提出记忆构建与检索策略协同进化框架 VideoEvolve，通过交替 Agentic RL（Memory Evolver 与 Retrieval Evolver）结合瓶颈感知（BEF）与能力前沿反馈（CEF），以 8B 检索骨干在 VideoMME、LongVideoBench、LVBench、MLVU、MMVU 六大基准全面领先开源模型。",
+      links: {
+        paper: "https://arxiv.org/pdf/2610.10183.pdf",
+        arxiv: "https://arxiv.org/abs/2610.10183"
+      },
+      mainFigure: {
+        src: "figures/videoevolve.png",
+        caption: "Figure 2: Overview of VideoEvolve. Alternates between Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF)."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2610.10183): Long video understanding accuracy (%) compared with open reasoning & agentic Video-MLLMs.",
+        headers: ["Model", "VideoMME (w/o)", "VideoMME (w/)", "LongVideoBench", "LVBench", "MLVU", "MMVU"],
+        rows: [
+          ["Qwen3-VL-8B (Base)", "49.5", "52.7", "45.1", "30.3", "55.1", "60.4"],
+          ["Video-R1-7B", "57.6", "66.0", "57.4", "36.9", "61.6", "61.3"],
+          ["VideoZoomer-7B", "65.2", "—", "57.7", "41.5", "68.8", "61.6"],
+          ["ParaVT-8B", "62.1", "69.4", "60.4", "39.8", "65.0", "68.6"],
+          ["VideoEvolve-8B (Ours)", "68.4", "73.9", "70.2", "58.9", "72.4", "75.1"]
+        ],
+        highlightRow: 4
+      },
+      bibtex: `@article{xu2026videoevolve,
+  title={VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding},
+  author={Xu, Yongchao and Ye, Bowen and Gan, J. and Ma, Junkai and Li, Wenzhao and Tao, S. and Wei, Y. and Liu, J.},
+  journal={arXiv preprint arXiv:2610.10183},
+  year={2026}
+}`
+    },
+    {
+      id: "dap",
+      title: "DAP: A Discrete-token Autoregressive Planner for Autonomous Driving",
+      authors: "<strong>Bowen Ye</strong>, Bin Zhang, Qiao Sun, Hang Zhao",
+      venue: "Under Review",
+      venueTier: "preprint",
+      status: "Under Review",
+      role: "First Author",
+      category: "driving",
+      featured: true,
+      highlight: "Shanghai Qi Zhi Institute · NAVSIM PDMS 90.0 · 120M Compact MoE",
+      tldrZh: "提出面向自动驾驶的离散 Token 自回归规划器 DAP：结合 VQ-VAE BEV 离散化与稀疏 MoE 解码器联合预测未来环境与自车轨迹，并引入离线 RL（SAC-BC）微调，以 120M 轻量参数在 NAVSIM 闭环评测达 90.0 PDMS（Comfort 100.0，EP 86.8）。",
+      links: {
+        paper: "https://arxiv.org/pdf/2511.13306.pdf",
+        arxiv: "https://arxiv.org/abs/2511.13306"
+      },
+      mainFigure: {
+        src: "figures/dap.png",
+        caption: "Fig. 2: Overall architecture of DAP. Historical multi-modal inputs are tokenized (VQ-VAE for BEV, κ-a discretization for trajectory), then a decoder-only autoregressive Transformer with sparse MoE jointly predicts future BEV and ego trajectory tokens."
+      },
+      mainTable: {
+        caption: "Table 3 (arXiv:2511.13306): Closed-loop performance on NAVSIM v1 PDMS (↑). C: Camera-only, C+L: Camera+LiDAR.",
+        headers: ["Method", "Sensors", "NC↑", "DAC↑", "TTC↑", "C.↑", "EP↑", "PDMS↑"],
+        rows: [
+          ["UniAD (CVPR'23)", "C", "97.8", "91.9", "92.9", "100.0", "78.8", "83.4"],
+          ["DiffusionDrive (CVPR'25)", "C+L", "98.2", "96.2", "94.7", "100.0", "82.2", "88.1"],
+          ["MeanFuser (CVPR'26)", "C", "98.6", "97.0", "95.0", "100.0", "82.8", "89.0"],
+          ["AutoVLA (NeurIPS'25)", "C", "98.4", "95.6", "98.0", "99.9", "81.9", "89.1"],
+          ["ReCogDrive (arXiv'25)", "C", "98.2", "97.8", "95.2", "99.8", "83.5", "89.6"],
+          ["Ours (DAP)", "C", "98.1", "97.9", "97.7", "100.0", "86.8", "90.0"]
+        ],
+        highlightRow: 5
+      },
+      bibtex: `@article{ye2025dap,
+  title={DAP: A Discrete-token Autoregressive Planner for Autonomous Driving},
+  author={Ye, Bowen and Zhang, Bin and Sun, Qiao and Zhao, Hang},
+  journal={arXiv preprint arXiv:2511.13306},
+  year={2025}
+}`
+    },
+    {
+      id: "reasonstl",
+      title: "ReasonSTL: Bridging Natural Language and Signal Temporal Logic via Tool-Augmented Process-Rewarded Learning",
+      authors: "<strong>Bowen Ye</strong>, et al.",
+      venue: "Under Review",
+      venueTier: "preprint",
+      status: "Under Review",
+      role: "First Author",
+      category: "agent",
+      featured: true,
+      highlight: "Local 4B Model Outperforms GPT-5.4 & Claude-Opus-4.7 on STL-Bench",
+      tldrZh: "面向自然语言到信号时序逻辑（NL→STL）的高精度本地化生成，结合显式多步推理、确定性数值/单位工具调用与结果有界过程奖励学习（Outcome-Bounded PRM），在双语评测集 STL-Bench 上以本地 4B 模型大幅超越 GPT-5.4、DeepSeek-V4 与 Claude-Opus-4.7。",
+      links: {
+        paper: "https://arxiv.org/pdf/2605.06483.pdf",
+        arxiv: "https://arxiv.org/abs/2605.06483"
+      },
+      mainFigure: {
+        src: "figures/reasonstl.png",
+        caption: "Figure 2: Overview of REASONSTL. Converts natural-language requirements into structured STL specifications through interleaved reasoning, deterministic tool execution, and outcome-bounded process rewards."
+      },
+      mainTable: {
+        caption: "Table 4 (arXiv:2605.06483): Automatic evaluation on STL-BENCH (Formula Accuracy / Format Accuracy).",
+        headers: ["Method", "Think / Tool", "EN Form.", "EN Fmt.", "CN Form.", "CN Fmt."],
+        rows: [
+          ["Qwen3-4B (Base)", "✗ / ✗", "0.070", "0.110", "0.090", "0.130"],
+          ["GPT-5.4", "—", "0.220", "0.240", "0.190", "0.200"],
+          ["Claude-Opus-4.7", "—", "0.260", "0.280", "0.270", "0.280"],
+          ["DeepSeek-V4", "—", "0.310", "0.330", "0.270", "0.350"],
+          ["ReasonSTL-Direct", "✗ / ✗", "0.420", "0.500", "0.330", "0.410"],
+          ["ReasonSTL (Ours)", "✓ / ✓", "0.510", "0.560", "0.470", "0.490"]
+        ],
+        highlightRow: 5
+      },
+      bibtex: `@article{ye2026reasonstl,
+  title={ReasonSTL: Bridging Natural Language and Signal Temporal Logic via Tool-Augmented Process-Rewarded Learning},
+  author={Ye, Bowen and others},
+  journal={arXiv preprint arXiv:2605.06483},
+  year={2026}
+}`
+    }
+  ],
+
+  experiences: [
+    {
+      org: "字节跳动 · 前沿领域人才计划（原筋斗云计划）",
+      orgEn: "ByteDance (Frontier Tech Talent Program)",
+      role: "算法研究实习生",
+      period: "2026.10 – 2026.12",
+      location: "Shanghai / Beijing",
+      impact: ["Recall +2pp", "Precision +4pp", "Online Production"],
+      bullets: [
+        "线上 Memory 架构：面向电商内容审核场景，负责线上系统的 Memory 架构设计，研究记忆模块在审核链路中的高效接入方式。",
+        "审核效果优化：对比验证引入 Memory 前后的线上审核效果，相较原有方案 Recall 提升 2 个百分点、Precision 提升 4 个百分点，同时改善审核覆盖与判断准确性。",
+        "Workflow 迭代：参与电商平台线上审核 Workflow 链路更新，配合 Memory 架构完成系统集成与持续迭代。"
+      ]
+    },
+    {
+      org: "阿里云智能存储团队",
+      orgEn: "Alibaba Cloud · Intelligent Storage",
+      role: "Agent 算法研究实习生 · Mentor: 李文兆 & 马俊凯",
+      period: "2026.01 – 2026.09",
+      location: "Hangzhou / Shanghai",
+      impact: ["AAAI 2027 一作", "MTEB Recall +3pp", "7 Datasets SOTA"],
+      bullets: [
+        "Agent 记忆系统：设计基于 DAG 的多维记忆存储与更新流程，通过 event、time、dense、sparse 等边关系关联记忆节点，支持多跳记忆访问。",
+        "混合检索与路由：将原始查询改写为 dense + sparse 混合检索，通过 Router 动态分配权重，整合查询改写、记忆检索与 Memory Update 协同优化。",
+        "分布式模型后训练：基于 Qwen 小模型搭建 RLHF 后训练框架并使用 FSDP 分布式训练；MTEB Recall 较 Qwen-Plus API 提升 3 个百分点，在 LoCoMo、BFCL 等 7 个开源数据集达 SOTA。",
+        "科研产出：以第一作者完成论文《CoEvo-Mem》（已录用 AAAI 2027）及《ReasonSTL》（在投）。"
+      ]
+    },
+    {
+      org: "上海期智研究院",
+      orgEn: "Shanghai Qi Zhi Institute",
+      role: "研究实习生 · PI: 赵行",
+      period: "2025.05 – 2026.01",
+      location: "Shanghai",
+      impact: ["一作论文 DAP", "NAVSIM PDMS 90.0", "Offline RL"],
+      bullets: [
+        "自动驾驶规划研究：围绕自动驾驶规划中的离散化建模与自回归决策开展前沿探索，以第一作者完成论文《DAP: A Discrete-token Autoregressive Planner for Autonomous Driving》（arXiv:2511.13306）。",
+        "离散 Token Transformer：研究基于 VQ-VAE BEV 与离散自车动作 Token 的稀疏 MoE 自回归规划模型，负责模型设计、训练建模与闭环实验验证。",
+        "离线强化学习优化：基于离线强化学习（SAC-BC）对自回归规划模型进行再训练，在 NAVSIM 闭环评测达 90.0 PDMS。"
+      ]
+    },
+    {
+      org: "中国电信人工智能研究院 (TeleAI)",
+      orgEn: "China Telecom AI Research (TeleAI)",
+      role: "具身智能研究员实习",
+      period: "2024.07 – 2025.01",
+      location: "Shanghai",
+      impact: ["机器狗 & 机械臂", "3D 动作库", "语音交互闭环"],
+      bullets: [
+        "具身智能系统开发：参与机器狗与机械臂智能控制开发，聚焦自然语言指令理解、任务序列规划与底层动作执行。",
+        "LLM 可迭代动作库：面向 3D 场景任务序列规划，构建基于大模型的迭代式动作库，将高层语言任务转化为可执行动作序列。",
+        "多模态端到端集成：集成科大讯飞语音识别与中国电信星辰大模型，串联语音输入、指令解析与机器狗实时控制。"
+      ]
+    }
+  ],
+
+  education: [
+    {
+      school: "上海交通大学 (Shanghai Jiao Tong University)",
+      degree: "控制科学与工程 · 硕士研究生",
+      period: "2025.09 – 2028.03（预计）",
+      detail: "导师：殷翔 教授（副院长） · GPA: 3.89 / 4.0（排名前 10%）"
+    },
+    {
+      school: "上海交通大学 (Shanghai Jiao Tong University)",
+      degree: "自动化（IEEE 试点班）— 数学与应用数学 · 理工双学位本科",
+      period: "2021.09 – 2025.06",
+      detail: "GPA: 3.969 / 4.3（排名 2 / 31，前 10%）· 自感学院 2025 届本科生毕业典礼学生代表发言"
+    }
+  ],
+
+  honors: [
+    { title: "国家奖学金", ratio: "Top 1%–2% · 国家级", year: "National Scholarship", tier: "gold" },
+    { title: "上海交通大学校长奖", ratio: "校级荣誉", year: "SJTU President's Award", tier: "gold" },
+    { title: "自感学院 2025 届毕业典礼学生代表发言", ratio: "1 / ~250（全院同届）", year: "Valedictorian Speaker", tier: "gold" },
+    { title: "ABB 杜曼奖学金", ratio: "约 5 / 4,000+（全校工科）", year: "ABB Duman Scholarship", tier: "gold" },
+    { title: "上海交通大学优秀毕业生", ratio: "Top 10% · 校级荣誉", year: "Outstanding Graduate", tier: "accent" },
+    { title: "蒋氏奖学金", ratio: "少数名额 / ~1,600（原电院同届）", year: "Chandler-Chi Scholarship", tier: "accent" },
+    { title: "上海交大 B 类奖学金 ×2 · C 类奖学金 ×1", ratio: "校级学业优秀 · 多次获奖", year: "Academic Excellence", tier: "silver" },
+    { title: "上海交通大学三好学生", ratio: "校级综合荣誉", year: "Merit Student", tier: "silver" },
+    { title: "上海交通大学优秀团员", ratio: "校级荣誉称号", year: "Outstanding League Member", tier: "silver" },
+    { title: "汤臣倍健营养支教计划全国优秀团队 & 最佳视频奖", ratio: "全国级社会实践奖项", year: "National Social Practice", tier: "silver" }
+  ],
+
+  skills: {
+    languages: ["Python", "C++", "MATLAB"],
+    frameworks: ["PyTorch", "TensorFlow", "FSDP / RLHF", "vLLM / Transformers"],
+    robotics: ["ROS / Gazebo", "RViz", "Signal Temporal Logic", "Linux", "LaTeX"]
+  }
+};

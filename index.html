@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>叶博文 (Bowen Ye) — Academic Homepage</title>
+  <meta name="description" content="Bowen Ye (叶博文) - M.S. Student at Shanghai Jiao Tong University. Research in LLM Agent Memory & Evolution, Formal Methods (STL/LTL) for Robotics, and Autonomous Driving." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle interactive DAG / Agent Network background -->
+  <canvas id="dag-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">Bowen Ye <span class="brand-zh">/ 叶博文</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#about" data-i18n="navAbout">简介</a>
+        <a href="#research" data-i18n="navResearch">研究方向</a>
+        <a href="#publications" data-i18n="navPubs">学术成果</a>
+        <a href="#experience" data-i18n="navExp">实习经历</a>
+        <a href="#honors" data-i18n="navHonors">教育与荣誉</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="icon-btn" title="Switch Language">EN</button>
+        <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span id="hero-status"></span>
+          </div>
+          <h1 class="hero-title">
+            <span id="hero-name-main">叶博文</span>
+            <span class="hero-name-sub" id="hero-name-sub">Bowen Ye</span>
+          </h1>
+          <p class="hero-role" id="hero-role"></p>
+          <p class="hero-tagline" id="hero-tagline"></p>
+
+          <div class="hero-meta">
+            <span>🏛️ <span id="hero-advisor"></span></span>
+            <span>📍 Shanghai, China</span>
+          </div>
+
+          <div class="contact-bar" id="contact-bar">
+            <button class="contact-chip" id="chip-email" title="点击复制邮箱">
+              <span class="contact-k">Email</span>
+              <span class="contact-v" id="val-email"></span>
+            </button>
+            <button class="contact-chip" id="chip-phone" title="点击复制电话">
+              <span class="contact-k" data-i18n="labelPhone">电话</span>
+              <span class="contact-v" id="val-phone"></span>
+            </button>
+            <button class="contact-chip" id="chip-wechat" title="点击复制微信号">
+              <span class="contact-k" data-i18n="labelWechat">微信</span>
+              <span class="contact-v" id="val-wechat"></span>
+            </button>
+          </div>
+
+          <div class="hero-cta">
+            <a id="link-scholar" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+              <span>Google Scholar</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
+            <button id="btn-copy-email" class="btn btn-secondary">
+              <span data-i18n="copyEmail">复制邮箱</span>
+            </button>
+            <a href="#publications" class="btn btn-ghost">
+              <span data-i18n="viewPubs">浏览代表论文 ↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Monogram / Spotlight Card -->
+        <aside class="hero-card">
+          <div class="avatar-ring">
+            <div class="avatar-monogram">BY</div>
+          </div>
+          <div class="hero-card-info">
+            <div class="hero-card-label">RESEARCH SPOTLIGHT</div>
+            <ul class="spotlight-list">
+              <li><span class="badge-mini top">AAAI '27 ×2</span> CCF-A · First / Sole Author · LLM Agents</li>
+              <li><span class="badge-mini top">NeurIPS '27</span> CCF-A · Second Author · Semantic LTL</li>
+              <li><span class="badge-mini top">ICRA '26</span> CCF-B · First Author · End-to-End STL</li>
+              <li><span class="badge-mini top">ACM MM / TMM</span> CCF-A 会议 &amp; 期刊 · MLLM &amp; VLM</li>
+              <li><span class="badge-mini intern">ByteDance</span> 前沿领域人才计划 · Online Memory</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Impact Metrics Strip -->
+      <div class="container">
+        <div class="metrics-grid" id="metrics-grid"></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 / BIOGRAPHY</span>
+          <h2 class="section-title" data-i18n="secAbout">个人简介</h2>
+        </div>
+        <div class="about-card" id="about-content"></div>
+      </div>
+    </section>
+
+    <!-- Research Areas -->
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 / RESEARCH INTERESTS</span>
+          <h2 class="section-title" data-i18n="secResearch">核心研究方向</h2>
+        </div>
+        <div class="research-grid" id="research-grid"></div>
+      </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="section">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">03 / SELECTED PUBLICATIONS &amp; PREPRINTS</span>
+            <h2 class="section-title" data-i18n="secPubs">学术论文（含主图与主表展示）</h2>
+          </div>
+          <div class="pub-search-wrap">
+            <input type="text" id="pub-search" class="pub-search" placeholder="搜索论文标题、会议或关键词..." />
+          </div>
+        </div>
+
+        <div class="filter-bar" id="pub-filters">
+          <button class="filter-pill active" data-filter="all">全部 (14)</button>
+          <button class="filter-pill" data-filter="featured">代表作 · 含主图主表 (10)</button>
+          <button class="filter-pill" data-filter="first">第一作者 / 共一 (10)</button>
+          <button class="filter-pill" data-filter="agent">LLM Agent &amp; Memory</button>
+          <button class="filter-pill" data-filter="robotics">Robotics &amp; STL/LTL</button>
+          <button class="filter-pill" data-filter="driving">Autonomous Driving &amp; MLLM</button>
+        </div>
+
+        <div class="pub-list" id="pub-list"></div>
+      </div>
+    </section>
+
+    <!-- Internships & Research Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 / INDUSTRY &amp; LAB EXPERIENCE</span>
+          <h2 class="section-title" data-i18n="secExp">研究与实习经历</h2>
+        </div>
+        <div class="timeline" id="experience-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Education, Honors & Skills -->
+    <section id="honors" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 / EDUCATION, HONORS &amp; SKILLS</span>
+          <h2 class="section-title" data-i18n="secHonors">教育背景、荣誉与技术栈</h2>
+        </div>
+
+        <div class="edu-honors-grid">
+          <div class="panel">
+            <h3 class="panel-title">🎓 教育背景 Education</h3>
+            <div id="education-list" class="edu-list"></div>
+
+            <h3 class="panel-title" style="margin-top: 28px;">🛠️ 技术栈 Technical Stack</h3>
+            <div id="skills-list" class="skills-groups"></div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">🏆 荣誉奖项 Honors &amp; Awards</h3>
+            <div id="honors-list" class="honors-list"></div>
+
+            <div class="service-box">
+              <div class="service-title">社会实践与学生工作</div>
+              <p>上海交通大学电院青志队外联部成员（前） · 电院星火计划组织部成员（前）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 Bowen Ye (叶博文) · Shanghai Jiao Tong University</div>
+      <div class="footer-tip">All paper links, figures &amp; tables can be updated in <code>data.js</code></div>
+    </div>
+  </footer>
+
+  <!-- BibTeX Modal -->
+  <div id="bibtex-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="bibtex-title">BibTeX Citation</h3>
+        <button class="modal-close" id="bibtex-close" aria-label="Close">×</button>
+      </div>
+      <pre id="bibtex-code" class="bibtex-pre"></pre>
+      <div class="modal-footer">
+        <button id="bibtex-copy" class="btn btn-primary">复制 BibTeX</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Figure Lightbox Modal -->
+  <div id="lightbox-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button class="modal-close lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+      <img id="lightbox-img" src="" alt="Paper Main Figure" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
