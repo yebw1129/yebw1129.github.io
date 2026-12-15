@@ -28,13 +28,13 @@ window.SITE_DATA = {
     resumeUrl: "#resume-placeholder",
     bioZh: [
       "我目前就读于上海交通大学控制科学与工程系攻读硕士学位（预计 2028.03 毕业），师从殷翔教授；本科毕业于上海交通大学自动化（IEEE 试点班）与数学与应用数学理工双学位（排名 2/31，2025 届自感学院本科生毕业典礼学生代表发言）。",
-      "我的研究横跨大语言模型智能体（LLM Agent 记忆架构、协同进化与多智能体社会）、形式化方法与机器人规划（Signal/Linear Temporal Logic）以及自动驾驶离散化自回归规划。目前以第一作者身份在 AAAI、ICRA、IFAC、CASE 等国际顶会录用论文 6 篇（另有 2 篇一作在投），并在 NeurIPS、ACM MM、IEEE TMM、NAHS 等顶级会议与期刊发表多篇合作论文。",
-      "在工业界与顶尖研究机构方面，我先后在字节跳动（前沿领域人才计划，原筋斗云计划）、阿里云智能存储团队、上海期智研究院（PI：赵行）及中国电信人工智能研究院（TeleAI）担任研究实习生，具备从前沿算法创新、FSDP/RLHF 分布式后训练到高并发线上系统落地的全链路科研与工程经验。"
+      "我的研究横跨大语言模型智能体（LLM Agent Memory System、协同进化与多智能体社会）、形式化方法与机器人规划（Signal/Linear Temporal Logic）以及自动驾驶离散化自回归规划。在 Agent Memory System 方向拥有深入的研究与系统实践，主要负责 Memory 的结构化表征与组织、混合检索路由以及动态记忆更新机制设计。目前以第一作者身份在 AAAI、ICRA、IFAC、CASE 等国际顶会录用论文 6 篇（另有 4 篇一作/共一在投），并在 NeurIPS、ACM MM、IEEE TMM、NAHS 等顶级会议与期刊发表多篇合作论文。",
+      "在工业界与顶尖研究机构方面，我先后在字节跳动（前沿领域人才计划，原筋斗云计划）、阿里云智能存储团队、上海期智研究院（PI：赵行）及中国电信人工智能研究院（TeleAI）担任研究实习生，深度负责 Agent Memory System 的表征、组织、检索与更新全链路研发，具备从前沿算法创新、FSDP/RLHF 分布式后训练到高并发线上系统落地的完整科研与工程经验。"
     ],
     bioEn: [
       "I am a Master's student in Control Science and Engineering at Shanghai Jiao Tong University (SJTU), advised by Prof. Xiang Yin. Previously, I earned dual Bachelor's degrees in Automation (IEEE Honor Class) and Mathematics & Applied Mathematics at SJTU (Rank 2/31, Valedictorian Speaker of Class 2025).",
-      "My research spans LLM Agent Memory & Co-Evolution, Formal Methods for Robotics Planning (STL/LTL), and Discrete-token Autoregressive Planning for Autonomous Driving. I have published 10+ papers across AAAI, NeurIPS, ICRA, ACM MM, IEEE TMM, IFAC, and CASE.",
-      "I have conducted research internships at ByteDance (Frontier Tech Talent Program, formerly Jindouyun Plan), Alibaba Cloud, Shanghai Qi Zhi Institute (PI: Hang Zhao), and China Telecom AI Research (TeleAI), bridging foundational research with large-scale RLHF training and online production systems."
+      "My research spans LLM Agent Memory Systems & Co-Evolution, Formal Methods for Robotics Planning (STL/LTL), and Discrete-token Autoregressive Planning for Autonomous Driving. I specialize in end-to-end Agent Memory Systems—covering structured memory representation & organization, hybrid retrieval, and dynamic memory updates. I have published 10+ papers across AAAI, NeurIPS, ICRA, ACM MM, IEEE TMM, IFAC, and CASE (with 4 additional first/co-first-author preprints under review).",
+      "I have conducted research internships at ByteDance (Frontier Tech Talent Program, formerly Jindouyun Plan), Alibaba Cloud, Shanghai Qi Zhi Institute (PI: Hang Zhao), and China Telecom AI Research (TeleAI), leading memory system representation, retrieval, and update pipelines from RLHF/FSDP post-training to online production deployment."
     ]
   },
 
