@@ -29,7 +29,7 @@ window.SITE_DATA = {
     resumeUrl: "#resume-placeholder",
     bioZh: [
       "我目前就读于上海交通大学控制科学与工程系攻读硕士学位（预计 2027.06 毕业），师从殷翔教授（自动化与感知学院副院长）；本科毕业于上海交通大学自动化（IEEE 试点班）与数学与应用数学理工双学位（排名 2/31，2025 届自感学院本科生毕业典礼学生代表发言）。",
-      "我的研究横跨大语言模型智能体（LLM Agent Memory System、协同进化与多智能体社会）、形式化方法与机器人规划（Signal/Linear Temporal Logic）以及自动驾驶离散化自回归规划。在 Agent Memory System 方向拥有深入的研究与系统实践，主要负责 Memory 的结构化表征与组织、混合检索路由以及动态记忆更新机制设计。目前以第一作者身份在 AAAI、ICRA、IFAC、CASE 等国际顶会录用论文 6 篇（另有 4 篇一作/共一在投），并在 NeurIPS、ACM MM、IEEE TMM、NAHS 等顶级会议与期刊发表多篇合作论文。",
+      "我的研究横跨大语言模型智能体（LLM Agent Memory System、行为演化与多智能体协作）、形式化方法与机器人规划（Signal/Linear Temporal Logic）以及自动驾驶离散化自回归规划。在 Agent Memory System 方向拥有深入的研究与系统实践，主要负责 Memory 的结构化表征与组织、混合检索路由以及动态记忆更新机制设计。目前以第一作者身份在 AAAI、ICRA、IFAC、CASE 等国际顶会录用论文 6 篇（另有 4 篇一作/共一在投），并在 NeurIPS、ACM MM、IEEE TMM、NAHS 等顶级会议与期刊发表多篇合作论文。",
       "在工业界与顶尖研究机构方面，我先后在字节跳动（前沿技术领域人才计划，原筋斗云计划）、阿里云智能存储团队、上海期智研究院（PI：赵行）及中国电信人工智能研究院（TeleAI）担任研究实习生，深度负责 Agent Memory System 的表征、组织、检索与更新全链路研发，具备从前沿算法创新、FSDP/RLHF 分布式后训练到高并发线上系统落地的完整科研与工程经验。"
     ],
     bioEn: [
@@ -76,9 +76,9 @@ window.SITE_DATA = {
       icon: "brain",
       titleZh: "LLM Agent 记忆与进化",
       titleEn: "LLM Agent Memory & Evolution",
-      descZh: "探索基于 DAG 的多维记忆表征与组织、混合检索路由与记忆库协同优化（RLHF/FSDP 后训练），以及多智能体社会中的遗传、经验与文化演化机制。",
-      descEn: "Designing DAG-based multi-relational memory representations, hybrid retrieval routing, RLHF/FSDP co-evolution, and cross-generational cultural evolution in LLM agent societies.",
-      tags: ["DAG Memory", "Hybrid Retrieval", "RLHF / FSDP", "Agent Societies"]
+      descZh: "探索基于 DAG 的多维记忆表征与组织、混合检索路由与记忆库协同优化（RLHF/FSDP 后训练），以及多时间尺度下的 LLM Agent 行为建模、策略迁移与多智能体协作演化机制。",
+      descEn: "Designing DAG-based multi-relational memory representations, hybrid retrieval routing, RLHF/FSDP co-evolution, and multi-timescale LLM Agent behavioral modeling and strategy transfer.",
+      tags: ["DAG Memory", "Hybrid Retrieval", "RLHF / FSDP", "Agent Behavior & Policy"]
     },
     {
       id: "robotics",
@@ -156,16 +156,16 @@ window.SITE_DATA = {
       role: "First Author",
       category: "agent",
       featured: true,
-      highlightZh: "CCF-A 人工智能顶会 · First Author · 4,500 Simulated Generations",
-      highlightEn: "CCF-A Top AI Conf. · First Author · 4,500 Simulated Generations",
-      tldrZh: "提出可控多代智能体社会演化框架 TriEvo，在固定大模型权重下显式分离可遗传性格向量（Soul / OCEAN）、代内可重置交互记忆（Memory）与跨代文化传播规则（Strategy）；在 4 个大模型后端与 4,500 代社会困境实验中验证了三通道配置及血缘配对对群体适应度与人格演化的关键影响。",
-      tldrEn: "Proposes TriEvo, a controlled multi-generational LLM agent society framework separating heritable OCEAN dispositions (Soul), resettable within-lifetime Memory, and culturally transmitted Strategy rules under fixed LLM weights across 4,500 simulated generations.",
+      highlightZh: "CCF-A 人工智能顶会 · 多时间尺度 Agent 行为与策略演化 · 4 LLM Backends",
+      highlightEn: "CCF-A Top AI Conf. · Multi-Timescale Agent Behavior & Policy Evolution · 4 LLM Backends",
+      tldrZh: "提出面向 LLM Agent 的多时间尺度行为演化框架 TriEvo，在固定基座模型权重下显式解耦长期人格先验（Persona/Soul）、短期交互记忆（Memory）与跨任务可迁移自然语言策略（Strategy）；在 4 个主流大模型后端与 4,500 轮多智能体交互实验中，系统验证了三类信息载体的持久化机制与策略-先验耦合对 Agent 决策行为、协作效率与长期适应度的关键影响。",
+      tldrEn: "Proposes TriEvo, a multi-timescale LLM Agent behavioral evolution framework decoupling persistent persona priors (Soul), short-term interaction Memory, and transferable natural-language Strategy rules under fixed LLM weights—systematically quantifying how information persistence and policy-prior coupling govern agent decision-making and cooperative fitness across 4 LLM backends.",
       links: {
         paper: "papers/trievo.pdf"
       },
       mainFigure: {
         src: "figures/trievo.png",
-        caption: "Figure 2: Overview of the TriEvo framework and agent–environment interactions across generations (Soul heredity, within-lifetime Memory, and culturally transmitted Strategy)."
+        caption: "Figure 2: Overview of the TriEvo framework — decoupling persistent persona priors, within-episode interaction Memory, and transferable Strategy rules to study LLM Agent behavioral evolution."
       },
       mainTable: {
         caption: "Table 2: Channel interventions (CF Loss %) and lineage shuffling (Openness change ΔO) in Stag Hunt across 4 LLM backends (n = 5 matched seeds each). Full exceeds Shuffle in 20/20 pairs (p = 1.91×10⁻⁶).",
