@@ -24,7 +24,7 @@
       secExp: "研究与实习经历",
       secHonors: "教育背景、荣誉与技术栈",
       filterAll: "全部 (15)",
-      filterFeatured: "代表作 · 含主图主表 (10)",
+      filterFeatured: "代表作 · 含主图主表 (11)",
       filterFirst: "第一作者 / 共一 (11)",
       panelEdu: "🎓 教育背景 Education",
       panelSkills: "🛠️ 技术栈 Technical Stack",
@@ -60,7 +60,7 @@
       secExp: "Research & Industry Experience",
       secHonors: "Education, Honors & Skills",
       filterAll: "All (15)",
-      filterFeatured: "Featured · Figure & Table (10)",
+      filterFeatured: "Featured · Figure & Table (11)",
       filterFirst: "First / Co-First Author (11)",
       panelEdu: "🎓 Education",
       panelSkills: "🛠️ Technical Stack",
@@ -161,6 +161,7 @@
     const q = searchQuery.trim().toLowerCase();
 
     const filtered = data.publications.filter((pub) => {
+      if (currentFilter === "iclr" && pub.venue !== "ICLR 2027") return false;
       if (currentFilter === "featured" && !pub.featured) return false;
       if (currentFilter === "first" && !["First Author", "Co-First Author"].includes(pub.role)) return false;
       if (["agent", "robotics", "driving"].includes(currentFilter) && pub.category !== currentFilter) return false;
@@ -184,7 +185,8 @@
 
       const linkBtns = [];
       if (pub.links?.paper) {
-        linkBtns.push(`<a class="pub-btn" href="${pub.links.paper}" target="_blank" rel="noopener">📄 Paper ↗</a>`);
+        const label = pub.links.paper.startsWith("https://openreview.net/") ? "OpenReview" : "Paper";
+        linkBtns.push(`<a class="pub-btn" href="${pub.links.paper}" target="_blank" rel="noopener">📄 ${label} ↗</a>`);
       }
       if (pub.links?.arxiv) {
         linkBtns.push(`<a class="pub-btn" href="${pub.links.arxiv}" target="_blank" rel="noopener">📑 arXiv ↗</a>`);
@@ -273,21 +275,21 @@
       </article>`;
     };
 
-    const accepted = filtered.filter((p) => p.status !== "Under Review");
-    const underReview = filtered.filter((p) => p.status === "Under Review");
+    const accepted = filtered.filter((p) => p.venueTier !== "preprint");
+    const preprints = filtered.filter((p) => p.venueTier === "preprint");
 
     let html = "";
     if (accepted.length) {
-      if (underReview.length) {
+      if (preprints.length) {
         html += `<div class="pub-group-divider"><span>${currentLang === "zh" ? "已录用 / 已发表 · Accepted & Published" : "Accepted & Published"} (${accepted.length})</span></div>`;
       }
       html += accepted.map(renderCard).join("");
     }
-    if (underReview.length) {
+    if (preprints.length) {
       if (accepted.length) {
-        html += `<div class="pub-group-divider preprint"><span>${currentLang === "zh" ? "在投预印本 · Under Review & Preprints" : "Under Review & Preprints"} (${underReview.length})</span></div>`;
+        html += `<div class="pub-group-divider preprint"><span>${currentLang === "zh" ? "预印本 · Preprints" : "Preprints"} (${preprints.length})</span></div>`;
       }
-      html += underReview.map(renderCard).join("");
+      html += preprints.map(renderCard).join("");
     }
     list.innerHTML = html;
 
@@ -391,7 +393,9 @@
   function setFilter(filterKey) {
     currentFilter = filterKey;
     document.querySelectorAll(".filter-pill").forEach((pill) => {
-      pill.classList.toggle("active", pill.dataset.filter === filterKey);
+      const selected = pill.dataset.filter === filterKey;
+      pill.classList.toggle("active", selected);
+      pill.setAttribute("aria-pressed", String(selected));
     });
     renderPublications();
   }
@@ -472,10 +476,31 @@
     tick();
   }
 
+  function showICLR() {
+    searchQuery = "";
+    document.getElementById("pub-search").value = "";
+    setFilter("iclr");
+  }
+
+  document.querySelector(".spot-iclr").addEventListener("click", () => {
+    if (location.hash === "#iclr-2027") showICLR();
+  });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#iclr-2027") showICLR();
+    else if (currentFilter === "iclr") setFilter("all");
+  });
+
   // Event Listeners
   document.getElementById("pub-filters").addEventListener("click", (e) => {
     const pill = e.target.closest(".filter-pill");
-    if (pill) setFilter(pill.dataset.filter);
+    if (!pill) return;
+    if (pill.dataset.filter === "iclr") {
+      showICLR();
+      history.replaceState(null, "", "#iclr-2027");
+    } else {
+      if (location.hash === "#iclr-2027") history.replaceState(null, "", "#publications");
+      setFilter(pill.dataset.filter);
+    }
   });
 
   document.getElementById("pub-search").addEventListener("input", (e) => {
@@ -504,6 +529,8 @@
   });
 
   document.getElementById("lang-toggle").addEventListener("click", (e) => {
+    const heading = document.getElementById("iclr-2027");
+    const keepHeading = currentFilter === "iclr" && Math.abs(heading.getBoundingClientRect().top - 88) < 40;
     currentLang = currentLang === "zh" ? "en" : "zh";
     e.target.textContent = currentLang === "zh" ? "EN" : "中";
     renderProfile();
@@ -512,6 +539,7 @@
     renderPublications();
     renderExperiences();
     renderEduHonorsSkills();
+    if (keepHeading) heading.scrollIntoView({ behavior: "instant" });
   });
 
   // Modal closing
@@ -541,10 +569,11 @@
   });
 
   // Init
+  if (location.hash === "#iclr-2027") currentFilter = "iclr";
   renderProfile();
   renderMetrics();
   renderResearchAreas();
-  renderPublications();
+  setFilter(currentFilter);
   renderExperiences();
   renderEduHonorsSkills();
   initCanvas();

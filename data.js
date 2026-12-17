@@ -29,12 +29,12 @@ window.SITE_DATA = {
     resumeUrl: "#resume-placeholder",
     bioZh: [
       "我目前就读于上海交通大学控制科学与工程系攻读硕士学位（预计 2027.06 毕业），师从殷翔教授（自动化与感知学院副院长）；本科毕业于上海交通大学自动化（IEEE 试点班）与数学与应用数学理工双学位（排名 2/31，2025 届自感学院本科生毕业典礼学生代表发言）。",
-      "我的研究横跨大语言模型智能体（LLM Agent Memory System、行为演化与多智能体协作）、形式化方法与机器人规划（Signal/Linear Temporal Logic）以及自动驾驶离散化自回归规划。在 Agent Memory System 方向拥有深入的研究与系统实践，主要负责 Memory 的结构化表征与组织、混合检索路由以及动态记忆更新机制设计。目前以第一作者（含共一）身份在 AAAI、ICLR、ICRA、IFAC、CASE 等国际顶会录用论文 8 篇（另有 3 篇一作在投），并在 NeurIPS、ACM MM、IEEE TMM、NAHS 等顶级会议与期刊发表多篇合作论文。",
+      "我的研究横跨大语言模型智能体（LLM Agent Memory System、行为演化与多智能体协作）、形式化方法与机器人规划（Signal/Linear Temporal Logic）以及自动驾驶离散化自回归规划。在 Agent Memory System 方向拥有深入的研究与系统实践，主要负责 Memory 的结构化表征与组织、混合检索路由以及动态记忆更新机制设计。目前以第一作者（含共一）身份在 AAAI、ICLR、ICRA、IFAC、CASE 等国际顶会录用论文 8 篇（另有 3 篇一作预印本），并在 NeurIPS、ACM MM、IEEE TMM、NAHS 等顶级会议与期刊发表多篇合作论文。",
       "在工业界与顶尖研究机构方面，我先后在字节跳动（前沿技术领域人才计划，原筋斗云计划）、阿里云智能存储团队、上海期智研究院（PI：赵行）及中国电信人工智能研究院（TeleAI）担任研究实习生，深度负责 Agent Memory System 的表征、组织、检索与更新全链路研发，具备从前沿算法创新、FSDP/RLHF 分布式后训练到高并发线上系统落地的完整科研与工程经验。"
     ],
     bioEn: [
       "I am a Master's student in Control Science and Engineering at Shanghai Jiao Tong University (SJTU, expected graduation June 2027), advised by Prof. Xiang Yin (Vice Dean, School of Automation and Intelligent Sensing). Previously, I earned dual Bachelor's degrees in Automation (IEEE Honor Class) and Mathematics & Applied Mathematics at SJTU (Rank 2/31, Valedictorian Speaker of Class 2025).",
-      "My research spans LLM Agent Memory Systems & Co-Evolution, Formal Methods for Robotics Planning (STL/LTL), and Discrete-token Autoregressive Planning for Autonomous Driving. I specialize in end-to-end Agent Memory Systems—covering structured memory representation & organization, hybrid retrieval routing, and dynamic memory updates. I have published 12 peer-reviewed papers across AAAI, ICLR, NeurIPS, ICRA, ACM MM, IEEE TMM, IFAC, CASE, and NAHS (including 8 first/co-first-author papers), with 3 additional first-author preprints under review.",
+      "My research spans LLM Agent Memory Systems & Co-Evolution, Formal Methods for Robotics Planning (STL/LTL), and Discrete-token Autoregressive Planning for Autonomous Driving. I specialize in end-to-end Agent Memory Systems—covering structured memory representation & organization, hybrid retrieval routing, and dynamic memory updates. I have 12 papers accepted or published at AAAI, ICLR, NeurIPS, ICRA, ACM MM, IEEE TMM, IFAC, CASE, and NAHS (including 8 first/co-first-author papers), along with 3 first-author preprints.",
       "I have conducted research internships at ByteDance (Frontier Tech Talent Program, formerly Jindouyun Plan), Alibaba Cloud, Shanghai Qi Zhi Institute (PI: Hang Zhao), and China Telecom AI Research (TeleAI), leading memory system representation, retrieval, and update pipelines from RLHF/FSDP distributed post-training to high-concurrency production deployment."
     ]
   },
@@ -42,8 +42,8 @@ window.SITE_DATA = {
   metrics: [
     {
       value: "15",
-      labelZh: "学术论文（11 篇一作/共一）",
-      labelEn: "Publications (11 First / Co-First)",
+      labelZh: "论文与预印本（11 篇一作/共一）",
+      labelEn: "Papers & Preprints (11 First / Co-First)",
       subZh: "ICLR ×2 · CCF-A ×5 · ICRA · IFAC ×2 · CASE",
       subEn: "ICLR ×2 · CCF-A ×5 · ICRA · IFAC ×2 · CASE"
     },
@@ -101,6 +101,92 @@ window.SITE_DATA = {
   ],
 
   publications: [
+    {
+      id: "feedback-stl",
+      title: "Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation",
+      authors: "<strong>Bowen Ye</strong>, Xiang Yin",
+      venue: "ICLR 2027",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "First Author",
+      category: "agent",
+      featured: true,
+      highlightZh: "Qwen3.7-Max 翻译准确率 89.0% → 99.2%",
+      highlightEn: "Qwen3.7-Max accuracy 89.0% → 99.2%",
+      tldrZh: "模型把生成的信号时序逻辑（STL）公式译回自然语言，用户读完就能指出哪里偏离了原意。模型根据反馈修正公式，用户全程无需读写形式化语法。在 500 条专家编写的需求上，闭环反馈让 7 个模型的翻译准确率均有提升。",
+      tldrEn: "The system translates each generated Signal Temporal Logic (STL) formula back into plain language. Users can spot a mismatch and correct it without reading or writing formal syntax. On 500 expert-written requirements, feedback improved translation accuracy across all seven models.",
+      links: {
+        paper: "https://openreview.net/forum?id=gBN64ic4T3",
+        arxiv: "https://arxiv.org/abs/2609.33287"
+      },
+      mainFigure: {
+        src: "figures/feedback-stl.png",
+        caption: "Figure 2. Users check a plain-language description of the generated formula and refine the specification through feedback."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2609.33287). Translation accuracy with simulated feedback on 500 requirements. Gains are in percentage points.",
+        headers: ["Model", "Open loop", "Closed loop", "Gain (pp)"],
+        rows: [
+          ["Qwen2.5-0.5B-Instruct", "6.8%", "7.8%", "+1.0"],
+          ["Qwen2.5-3B-Instruct", "17.6%", "48.0%", "+30.4"],
+          ["Qwen2.5-7B-Instruct", "45.2%", "76.0%", "+30.8"],
+          ["Qwen3.8-27B", "86.4%", "98.0%", "+11.6"],
+          ["Qwen3.6-Flash", "81.4%", "99.0%", "+17.6"],
+          ["Qwen3.7-Max", "89.0%", "99.2%", "+10.2"],
+          ["Qwen3.8-Max", "88.6%", "99.2%", "+10.6"]
+        ],
+        highlightRow: 5
+      },
+      bibtex: `@inproceedings{ye2027feedback,
+  title={Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation},
+  author={Ye, Bowen and Yin, Xiang},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  url={https://openreview.net/forum?id=gBN64ic4T3}
+}`
+    },
+    {
+      id: "videoevolve",
+      title: "VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding",
+      authors: "Yongchao Xu*, <strong>Bowen Ye*</strong> (Co-First Author), Jiefeng Gan, Junkai Ma, Wenzhao Li, Sen Tao, Yi Wei, Jiawei Liu",
+      venue: "ICLR 2027",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "Co-First Author",
+      category: "agent",
+      featured: true,
+      highlightZh: "长视频理解 · LVBench 58.9%",
+      highlightEn: "Long video understanding · LVBench 58.9%",
+      tldrZh: "长视频里，关键细节可能没被记住，也可能记住了却没被找出来。VideoEvolve 让两个智能体交替改进记忆构建和检索策略，按需回看关键片段。8B 模型在 LongVideoBench 和 LVBench 上的准确率分别达到 70.2% 和 58.9%。",
+      tldrEn: "A long-video system can miss a detail when building memory or fail to retrieve it later. VideoEvolve alternates between improving what to store and how to retrieve it, revisiting key clips when needed. The 8B model reaches 70.2% accuracy on LongVideoBench and 58.9% on LVBench.",
+      links: {
+        paper: "https://openreview.net/forum?id=x3rKKKW2Wg",
+        arxiv: "https://arxiv.org/abs/2610.10183"
+      },
+      mainFigure: {
+        src: "figures/videoevolve.png",
+        caption: "Figure 2: Overview of VideoEvolve. Alternates between Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF)."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2610.10183): Long video understanding accuracy (%) compared with open reasoning & agentic Video-MLLMs.",
+        headers: ["Model", "VideoMME (w/o)", "VideoMME (w/)", "LongVideoBench", "LVBench", "MLVU", "MMVU"],
+        rows: [
+          ["Qwen3-VL-8B (Base)", "49.5", "52.7", "45.1", "30.3", "55.1", "60.4"],
+          ["Video-R1-7B", "57.6", "66.0", "57.4", "36.9", "61.6", "61.3"],
+          ["VideoZoomer-7B", "65.2", "—", "57.7", "41.5", "68.8", "61.6"],
+          ["ParaVT-8B", "62.1", "69.4", "60.4", "39.8", "65.0", "68.6"],
+          ["VideoEvolve-8B (Ours)", "68.4", "73.9", "70.2", "58.9", "72.4", "75.1"]
+        ],
+        highlightRow: 4
+      },
+      bibtex: `@inproceedings{xu2027videoevolve,
+  title={VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding},
+  author={Xu, Yongchao and Ye, Bowen and Gan, Jiefeng and Ma, Junkai and Li, Wenzhao and Tao, Sen and Wei, Yi and Liu, Jiawei},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  url={https://openreview.net/forum?id=x3rKKKW2Wg}
+}`
+    },
     {
       id: "coevo-mem",
       title: "CoEvo-Mem: Co-Evolving Retrieval Policy and Memory Bank for LLM Agents",
@@ -182,30 +268,6 @@ window.SITE_DATA = {
   title={TriEvo: How Heredity, Experience and Culture Shape Evolution in LLM Agent Societies},
   author={Ye, Bowen and others},
   booktitle={Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
-  year={2027}
-}`
-    },
-    {
-      id: "feedback-stl",
-      title: "Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation",
-      authors: "<strong>Bowen Ye</strong>, Xiang Yin",
-      venue: "ICLR 2027",
-      venueTier: "top-conf",
-      status: "Accepted",
-      role: "First Author",
-      category: "agent",
-      featured: false,
-      highlightZh: "ICLR 2027 顶会 · 第一作者 · 闭环 NL-to-STL 翻译",
-      highlightEn: "ICLR 2027 · First Author · Closed-Loop NL-to-STL Translation",
-      tldrZh: "提出面向自然语言到信号时序逻辑（NL-to-STL）翻译的闭环反馈框架，利用反馈信号迭代修正生成的形式化规约。",
-      tldrEn: "Proposes a closed-loop, feedback-driven framework for translating natural language into Signal Temporal Logic (STL) specifications.",
-      links: {
-        paper: "https://openreview.net/forum?id=gBN64ic4T3"
-      },
-      bibtex: `@inproceedings{ye2027feedback,
-  title={Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation},
-  author={Ye, Bowen and Yin, Xiang},
-  booktitle={International Conference on Learning Representations (ICLR)},
   year={2027}
 }`
     },
@@ -315,47 +377,6 @@ window.SITE_DATA = {
   author={Ye, Bowen and Zhao, Jianing and Li, Shaoyuan and Yin, Xiang},
   booktitle={IEEE International Conference on Automation Science and Engineering (CASE)},
   year={2024}
-}`
-    },
-    {
-      id: "videoevolve",
-      title: "VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding",
-      authors: "Yongchao Xu*, <strong>Bowen Ye*</strong> (Co-First Author), Jiefeng Gan, Junkai Ma, Wenzhao Li, Sen Tao, Yi Wei, Jiawei Liu",
-      venue: "ICLR 2027",
-      venueTier: "top-conf",
-      status: "Accepted",
-      role: "Co-First Author",
-      category: "agent",
-      featured: true,
-      highlightZh: "ICLR 2027 顶会 · 共同一作 · VideoEvolve-8B SOTA Across All 6 Benchmarks (LVBench 58.9 / 76.7)",
-      highlightEn: "ICLR 2027 · Co-First Author · VideoEvolve-8B SOTA Across All 6 Benchmarks (LVBench 58.9 / 76.7)",
-      tldrZh: "面向长视频理解提出记忆构建与检索策略协同进化框架 VideoEvolve，通过交替 Agentic RL（Memory Evolver 与 Retrieval Evolver）结合瓶颈感知（BEF）与能力前沿反馈（CEF），以 8B 检索骨干在 VideoMME、LongVideoBench、LVBench、MLVU、MMVU 六大基准全面领先开源模型。",
-      tldrEn: "Introduces VideoEvolve, an alternating Agentic RL framework co-evolving video memory construction and retrieval with bottleneck-aware (BEF) and capability-aware (CEF) feedback, achieving SOTA across all 6 long-video benchmarks with an 8B backbone.",
-      links: {
-        paper: "https://openreview.net/forum?id=x3rKKKW2Wg",
-        arxiv: "https://arxiv.org/abs/2610.10183"
-      },
-      mainFigure: {
-        src: "figures/videoevolve.png",
-        caption: "Figure 2: Overview of VideoEvolve. Alternates between Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF)."
-      },
-      mainTable: {
-        caption: "Table 1 (arXiv:2610.10183): Long video understanding accuracy (%) compared with open reasoning & agentic Video-MLLMs.",
-        headers: ["Model", "VideoMME (w/o)", "VideoMME (w/)", "LongVideoBench", "LVBench", "MLVU", "MMVU"],
-        rows: [
-          ["Qwen3-VL-8B (Base)", "49.5", "52.7", "45.1", "30.3", "55.1", "60.4"],
-          ["Video-R1-7B", "57.6", "66.0", "57.4", "36.9", "61.6", "61.3"],
-          ["VideoZoomer-7B", "65.2", "—", "57.7", "41.5", "68.8", "61.6"],
-          ["ParaVT-8B", "62.1", "69.4", "60.4", "39.8", "65.0", "68.6"],
-          ["VideoEvolve-8B (Ours)", "68.4", "73.9", "70.2", "58.9", "72.4", "75.1"]
-        ],
-        highlightRow: 4
-      },
-      bibtex: `@article{xu2026videoevolve,
-  title={VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding},
-  author={Xu, Yongchao and Ye, Bowen and Gan, Jiefeng and Ma, Junkai and Li, Wenzhao and Tao, Sen and Wei, Yi and Liu, Jiawei},
-  booktitle={International Conference on Learning Representations (ICLR)},
-  year={2027}
 }`
     },
     {
@@ -513,9 +534,9 @@ window.SITE_DATA = {
       id: "saga",
       title: "Principles that Guide, Actions that Inform: Agent Evolution via Knowledge Abstraction",
       authors: "<strong>Bowen Ye</strong>, Yongchao Xu, Junkai Ma, Xiang Yin, Wenzhao Li",
-      venue: "Under Review · Preprint",
+      venue: "Preprint",
       venueTier: "preprint",
-      status: "Under Review",
+      status: "Preprint",
       role: "First Author",
       category: "agent",
       featured: true,
