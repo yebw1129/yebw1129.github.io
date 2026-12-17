@@ -29,23 +29,23 @@ window.SITE_DATA = {
     resumeUrl: "#resume-placeholder",
     bioZh: [
       "我目前就读于上海交通大学控制科学与工程系攻读硕士学位（预计 2027.06 毕业），师从殷翔教授（自动化与感知学院副院长）；本科毕业于上海交通大学自动化（IEEE 试点班）与数学与应用数学理工双学位（排名 2/31，2025 届自感学院本科生毕业典礼学生代表发言）。",
-      "我的研究横跨大语言模型智能体（LLM Agent Memory System、行为演化与多智能体协作）、形式化方法与机器人规划（Signal/Linear Temporal Logic）以及自动驾驶离散化自回归规划。在 Agent Memory System 方向拥有深入的研究与系统实践，主要负责 Memory 的结构化表征与组织、混合检索路由以及动态记忆更新机制设计。目前以第一作者身份在 AAAI、ICRA、IFAC、CASE 等国际顶会录用论文 6 篇（另有 4 篇一作/共一在投），并在 NeurIPS、ACM MM、IEEE TMM、NAHS 等顶级会议与期刊发表多篇合作论文。",
+      "我的研究横跨大语言模型智能体（LLM Agent Memory System、行为演化与多智能体协作）、形式化方法与机器人规划（Signal/Linear Temporal Logic）以及自动驾驶离散化自回归规划。在 Agent Memory System 方向拥有深入的研究与系统实践，主要负责 Memory 的结构化表征与组织、混合检索路由以及动态记忆更新机制设计。目前以第一作者（含共一）身份在 AAAI、ICLR、ICRA、IFAC、CASE 等国际顶会录用论文 8 篇（另有 3 篇一作在投），并在 NeurIPS、ACM MM、IEEE TMM、NAHS 等顶级会议与期刊发表多篇合作论文。",
       "在工业界与顶尖研究机构方面，我先后在字节跳动（前沿技术领域人才计划，原筋斗云计划）、阿里云智能存储团队、上海期智研究院（PI：赵行）及中国电信人工智能研究院（TeleAI）担任研究实习生，深度负责 Agent Memory System 的表征、组织、检索与更新全链路研发，具备从前沿算法创新、FSDP/RLHF 分布式后训练到高并发线上系统落地的完整科研与工程经验。"
     ],
     bioEn: [
       "I am a Master's student in Control Science and Engineering at Shanghai Jiao Tong University (SJTU, expected graduation June 2027), advised by Prof. Xiang Yin (Vice Dean, School of Automation and Intelligent Sensing). Previously, I earned dual Bachelor's degrees in Automation (IEEE Honor Class) and Mathematics & Applied Mathematics at SJTU (Rank 2/31, Valedictorian Speaker of Class 2025).",
-      "My research spans LLM Agent Memory Systems & Co-Evolution, Formal Methods for Robotics Planning (STL/LTL), and Discrete-token Autoregressive Planning for Autonomous Driving. I specialize in end-to-end Agent Memory Systems—covering structured memory representation & organization, hybrid retrieval routing, and dynamic memory updates. I have published 10 peer-reviewed papers across AAAI, NeurIPS, ICRA, ACM MM, IEEE TMM, IFAC, CASE, and NAHS (including 6 first-author papers), with 4 additional first/co-first-author preprints under review.",
+      "My research spans LLM Agent Memory Systems & Co-Evolution, Formal Methods for Robotics Planning (STL/LTL), and Discrete-token Autoregressive Planning for Autonomous Driving. I specialize in end-to-end Agent Memory Systems—covering structured memory representation & organization, hybrid retrieval routing, and dynamic memory updates. I have published 12 peer-reviewed papers across AAAI, ICLR, NeurIPS, ICRA, ACM MM, IEEE TMM, IFAC, CASE, and NAHS (including 8 first/co-first-author papers), with 3 additional first-author preprints under review.",
       "I have conducted research internships at ByteDance (Frontier Tech Talent Program, formerly Jindouyun Plan), Alibaba Cloud, Shanghai Qi Zhi Institute (PI: Hang Zhao), and China Telecom AI Research (TeleAI), leading memory system representation, retrieval, and update pipelines from RLHF/FSDP distributed post-training to high-concurrency production deployment."
     ]
   },
 
   metrics: [
     {
-      value: "14",
-      labelZh: "学术论文（10 篇一作/共一）",
-      labelEn: "Publications (10 First / Co-First)",
-      subZh: "CCF-A ×5 · ICRA (CCF-B) · IFAC ×2 · CASE",
-      subEn: "CCF-A ×5 · ICRA (CCF-B) · IFAC ×2 · CASE"
+      value: "15",
+      labelZh: "学术论文（11 篇一作/共一）",
+      labelEn: "Publications (11 First / Co-First)",
+      subZh: "ICLR ×2 · CCF-A ×5 · ICRA · IFAC ×2 · CASE",
+      subEn: "ICLR ×2 · CCF-A ×5 · ICRA · IFAC ×2 · CASE"
     },
     {
       value: "Top 10%",
@@ -186,6 +186,30 @@ window.SITE_DATA = {
 }`
     },
     {
+      id: "feedback-stl",
+      title: "Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation",
+      authors: "<strong>Bowen Ye</strong>, Xiang Yin",
+      venue: "ICLR 2027",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "First Author",
+      category: "agent",
+      featured: false,
+      highlightZh: "ICLR 2027 顶会 · 第一作者 · 闭环 NL-to-STL 翻译",
+      highlightEn: "ICLR 2027 · First Author · Closed-Loop NL-to-STL Translation",
+      tldrZh: "提出面向自然语言到信号时序逻辑（NL-to-STL）翻译的闭环反馈框架，利用反馈信号迭代修正生成的形式化规约。",
+      tldrEn: "Proposes a closed-loop, feedback-driven framework for translating natural language into Signal Temporal Logic (STL) specifications.",
+      links: {
+        paper: "https://openreview.net/forum?id=gBN64ic4T3"
+      },
+      bibtex: `@inproceedings{ye2027feedback,
+  title={Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation},
+  author={Ye, Bowen and Yin, Xiang},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
+}`
+    },
+    {
       id: "bridging-stl",
       title: "Bridging Perception and Planning: Towards End-to-End Planning for Signal Temporal Logic Tasks",
       authors: "<strong>Bowen Ye</strong>, et al.",
@@ -291,6 +315,47 @@ window.SITE_DATA = {
   author={Ye, Bowen and Zhao, Jianing and Li, Shaoyuan and Yin, Xiang},
   booktitle={IEEE International Conference on Automation Science and Engineering (CASE)},
   year={2024}
+}`
+    },
+    {
+      id: "videoevolve",
+      title: "VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding",
+      authors: "Yongchao Xu*, <strong>Bowen Ye*</strong> (Co-First Author), Jiefeng Gan, Junkai Ma, Wenzhao Li, Sen Tao, Yi Wei, Jiawei Liu",
+      venue: "ICLR 2027",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "Co-First Author",
+      category: "agent",
+      featured: true,
+      highlightZh: "ICLR 2027 顶会 · 共同一作 · VideoEvolve-8B SOTA Across All 6 Benchmarks (LVBench 58.9 / 76.7)",
+      highlightEn: "ICLR 2027 · Co-First Author · VideoEvolve-8B SOTA Across All 6 Benchmarks (LVBench 58.9 / 76.7)",
+      tldrZh: "面向长视频理解提出记忆构建与检索策略协同进化框架 VideoEvolve，通过交替 Agentic RL（Memory Evolver 与 Retrieval Evolver）结合瓶颈感知（BEF）与能力前沿反馈（CEF），以 8B 检索骨干在 VideoMME、LongVideoBench、LVBench、MLVU、MMVU 六大基准全面领先开源模型。",
+      tldrEn: "Introduces VideoEvolve, an alternating Agentic RL framework co-evolving video memory construction and retrieval with bottleneck-aware (BEF) and capability-aware (CEF) feedback, achieving SOTA across all 6 long-video benchmarks with an 8B backbone.",
+      links: {
+        paper: "https://openreview.net/forum?id=x3rKKKW2Wg",
+        arxiv: "https://arxiv.org/abs/2610.10183"
+      },
+      mainFigure: {
+        src: "figures/videoevolve.png",
+        caption: "Figure 2: Overview of VideoEvolve. Alternates between Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF)."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2610.10183): Long video understanding accuracy (%) compared with open reasoning & agentic Video-MLLMs.",
+        headers: ["Model", "VideoMME (w/o)", "VideoMME (w/)", "LongVideoBench", "LVBench", "MLVU", "MMVU"],
+        rows: [
+          ["Qwen3-VL-8B (Base)", "49.5", "52.7", "45.1", "30.3", "55.1", "60.4"],
+          ["Video-R1-7B", "57.6", "66.0", "57.4", "36.9", "61.6", "61.3"],
+          ["VideoZoomer-7B", "65.2", "—", "57.7", "41.5", "68.8", "61.6"],
+          ["ParaVT-8B", "62.1", "69.4", "60.4", "39.8", "65.0", "68.6"],
+          ["VideoEvolve-8B (Ours)", "68.4", "73.9", "70.2", "58.9", "72.4", "75.1"]
+        ],
+        highlightRow: 4
+      },
+      bibtex: `@article{xu2026videoevolve,
+  title={VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding},
+  author={Xu, Yongchao and Ye, Bowen and Gan, Jiefeng and Ma, Junkai and Li, Wenzhao and Tao, Sen and Wei, Yi and Liu, Jiawei},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
 }`
     },
     {
@@ -487,47 +552,6 @@ window.SITE_DATA = {
 }`
     },
     {
-      id: "videoevolve",
-      title: "VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding",
-      authors: "Yongchao Xu*, <strong>Bowen Ye*</strong> (Co-First Author), J. Gan, Junkai Ma, Wenzhao Li, S. Tao, Y. Wei, J. Liu",
-      venue: "Under Review · Preprint",
-      venueTier: "preprint",
-      status: "Under Review",
-      role: "Co-First Author",
-      category: "agent",
-      featured: true,
-      highlightZh: "Long Video Memory · VideoEvolve-8B SOTA Across All 6 Benchmarks (LVBench 58.9 / 76.7)",
-      highlightEn: "Long Video Memory · VideoEvolve-8B SOTA Across All 6 Benchmarks (LVBench 58.9 / 76.7)",
-      tldrZh: "面向长视频理解提出记忆构建与检索策略协同进化框架 VideoEvolve，通过交替 Agentic RL（Memory Evolver 与 Retrieval Evolver）结合瓶颈感知（BEF）与能力前沿反馈（CEF），以 8B 检索骨干在 VideoMME、LongVideoBench、LVBench、MLVU、MMVU 六大基准全面领先开源模型。",
-      tldrEn: "Introduces VideoEvolve, an alternating Agentic RL framework co-evolving video memory construction and retrieval with bottleneck-aware (BEF) and capability-aware (CEF) feedback, achieving SOTA across all 6 long-video benchmarks with an 8B backbone.",
-      links: {
-        paper: "https://arxiv.org/pdf/2610.10183.pdf",
-        arxiv: "https://arxiv.org/abs/2610.10183"
-      },
-      mainFigure: {
-        src: "figures/videoevolve.png",
-        caption: "Figure 2: Overview of VideoEvolve. Alternates between Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF)."
-      },
-      mainTable: {
-        caption: "Table 1 (arXiv:2610.10183): Long video understanding accuracy (%) compared with open reasoning & agentic Video-MLLMs.",
-        headers: ["Model", "VideoMME (w/o)", "VideoMME (w/)", "LongVideoBench", "LVBench", "MLVU", "MMVU"],
-        rows: [
-          ["Qwen3-VL-8B (Base)", "49.5", "52.7", "45.1", "30.3", "55.1", "60.4"],
-          ["Video-R1-7B", "57.6", "66.0", "57.4", "36.9", "61.6", "61.3"],
-          ["VideoZoomer-7B", "65.2", "—", "57.7", "41.5", "68.8", "61.6"],
-          ["ParaVT-8B", "62.1", "69.4", "60.4", "39.8", "65.0", "68.6"],
-          ["VideoEvolve-8B (Ours)", "68.4", "73.9", "70.2", "58.9", "72.4", "75.1"]
-        ],
-        highlightRow: 4
-      },
-      bibtex: `@article{xu2026videoevolve,
-  title={VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding},
-  author={Xu, Yongchao and Ye, Bowen and Gan, J. and Ma, Junkai and Li, Wenzhao and Tao, S. and Wei, Y. and Liu, J.},
-  journal={arXiv preprint arXiv:2610.10183},
-  year={2026}
-}`
-    },
-    {
       id: "dap",
       title: "DAP: A Discrete-token Autoregressive Planner for Autonomous Driving",
       authors: "<strong>Bowen Ye</strong>, Bin Zhang, Qiao Sun, Hang Zhao",
@@ -650,13 +674,13 @@ window.SITE_DATA = {
         "多维 DAG Agent Memory System：主导设计面向长程智能体的结构化记忆系统，基于有向无环图（DAG）对记忆节点进行分层表征与组织，通过 event、time、dense、sparse 多类型关系边刻画跨事件、跨时间关联，支持高效多跳检索与动态估值更新。",
         "混合检索路由与策略-记忆协同进化（CoEvo-Mem）：提出 Dense + Sparse 双路查询改写与先验引导残差路由器（Prior-guided Residual Router），动态分配多路检索权重，并通过交替优化闭环协同进化检索策略与记忆库，有效克服联合训练中的非平稳耦合难题；该记忆系统在 LoCoMo（81.71 Overall）、BFCL、LiveCodeBench、GPQA Diamond、MMMU Pro 等 7 个开源基准上全面取得同类模型 SOTA。",
         "大规模分布式后训练（FSDP + RLHF）：基于 Qwen 小模型从零搭建 FSDP 分布式 RLHF / 过程奖励后训练管线，针对检索改写、Rerank 与多跳推理开展业务后训练优化；在 MTEB 评测中 Recall 较调用 Qwen-Plus API 提升 +3.0pp，NDCG 与 MRR 同步提升。",
-        "密集顶级科研产出：实习期间以第一作者录用 AAAI 2027（CCF-A）论文《CoEvo-Mem》，以第一作者完成《SAGA》（分层知识抽象）与《ReasonSTL》（本地 4B 超越 GPT-5.4 / Claude-Opus-4.7），并以共同第一作者完成长视频记忆协同进化论文《VideoEvolve》（6 大长视频基准 SOTA）。"
+        "密集顶级科研产出：实习期间以第一作者录用 AAAI 2027（CCF-A）论文《CoEvo-Mem》，以第一作者完成《SAGA》（分层知识抽象）与《ReasonSTL》（本地 4B 超越 GPT-5.4 / Claude-Opus-4.7），并以共同第一作者完成长视频记忆协同进化论文《VideoEvolve》（已录用 ICLR 2027）。"
       ],
       bulletsEn: [
         "Multi-Relational DAG Memory System: Architected a scalable DAG-structured memory bank with typed event, temporal, dense, and sparse edges, supporting hierarchical memory representation, multi-hop traversal, and TD-style dynamic valuation updates.",
         "Hybrid Retrieval Routing & Co-Evolution (CoEvo-Mem): Designed dense/sparse query rewriting with a prior-guided residual router, alternating router updates and memory graph evolution to resolve non-stationarity—achieving SOTA across 7 open-source benchmarks including LoCoMo (81.71 Overall), BFCL, LiveCodeBench, GPQA Diamond, and MMMU Pro.",
         "Distributed Post-Training (FSDP + RLHF): Built an FSDP-based RLHF and process-reward post-training pipeline for compact Qwen models targeting query rewriting, reranking, and multi-hop reasoning, outperforming Qwen-Plus API by +3.0pp Recall on MTEB (with simultaneous NDCG/MRR gains).",
-        "High-Impact Publications: First-authored CoEvo-Mem (AAAI 2027, CCF-A), SAGA, and ReasonSTL (4B local model surpassing GPT-5.4 & Claude-Opus-4.7), and co-first-authored VideoEvolve (SOTA across 6 long-video benchmarks)."
+        "High-Impact Publications: First-authored CoEvo-Mem (AAAI 2027, CCF-A), SAGA, and ReasonSTL (4B local model surpassing GPT-5.4 & Claude-Opus-4.7), and co-first-authored VideoEvolve (ICLR 2027)."
       ]
     },
     {
