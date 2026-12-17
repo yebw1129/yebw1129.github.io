@@ -149,15 +149,15 @@ window.SITE_DATA = {
     {
       id: "trievo",
       title: "TriEvo: How Heredity, Experience and Culture Shape Evolution in LLM Agent Societies",
-      authors: "<strong>Bowen Ye</strong> (Sole Author)",
+      authors: "<strong>Bowen Ye</strong>, et al.",
       venue: "AAAI 2027 · CCF-A",
       venueTier: "top-conf",
       status: "Accepted",
       role: "First Author",
       category: "agent",
       featured: true,
-      highlightZh: "CCF-A 人工智能顶会 · Sole Author · 4,500 Simulated Generations",
-      highlightEn: "CCF-A Top AI Conf. · Sole Author · 4,500 Simulated Generations",
+      highlightZh: "CCF-A 人工智能顶会 · First Author · 4,500 Simulated Generations",
+      highlightEn: "CCF-A Top AI Conf. · First Author · 4,500 Simulated Generations",
       tldrZh: "提出可控多代智能体社会演化框架 TriEvo，在固定大模型权重下显式分离可遗传性格向量（Soul / OCEAN）、代内可重置交互记忆（Memory）与跨代文化传播规则（Strategy）；在 4 个大模型后端与 4,500 代社会困境实验中验证了三通道配置及血缘配对对群体适应度与人格演化的关键影响。",
       tldrEn: "Proposes TriEvo, a controlled multi-generational LLM agent society framework separating heritable OCEAN dispositions (Soul), resettable within-lifetime Memory, and culturally transmitted Strategy rules under fixed LLM weights across 4,500 simulated generations.",
       links: {
@@ -180,7 +180,7 @@ window.SITE_DATA = {
       },
       bibtex: `@inproceedings{ye2027trievo,
   title={TriEvo: How Heredity, Experience and Culture Shape Evolution in LLM Agent Societies},
-  author={Ye, Bowen},
+  author={Ye, Bowen and others},
   booktitle={Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
   year={2027}
 }`
