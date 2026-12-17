@@ -161,7 +161,6 @@
     const q = searchQuery.trim().toLowerCase();
 
     const filtered = data.publications.filter((pub) => {
-      if (currentFilter === "iclr" && pub.venue !== "ICLR 2027") return false;
       if (currentFilter === "featured" && !pub.featured) return false;
       if (currentFilter === "first" && !["First Author", "Co-First Author"].includes(pub.role)) return false;
       if (["agent", "robotics", "driving"].includes(currentFilter) && pub.category !== currentFilter) return false;
@@ -185,8 +184,7 @@
 
       const linkBtns = [];
       if (pub.links?.paper) {
-        const label = pub.links.paper.startsWith("https://openreview.net/") ? "OpenReview" : "Paper";
-        linkBtns.push(`<a class="pub-btn" href="${pub.links.paper}" target="_blank" rel="noopener">📄 ${label} ↗</a>`);
+        linkBtns.push(`<a class="pub-btn" href="${pub.links.paper}" target="_blank" rel="noopener">📄 Paper ↗</a>`);
       }
       if (pub.links?.arxiv) {
         linkBtns.push(`<a class="pub-btn" href="${pub.links.arxiv}" target="_blank" rel="noopener">📑 arXiv ↗</a>`);
@@ -476,34 +474,32 @@
     tick();
   }
 
-  function showICLR() {
-    searchQuery = "";
-    document.getElementById("pub-search").value = "";
-    setFilter("iclr");
+  // Keep existing ICLR links working through the standard search field.
+  const searchInput = document.getElementById("pub-search");
+  function syncPublicationLink(event) {
+    if (location.hash === "#iclr-2027") {
+      searchInput.value = searchQuery = "ICLR 2027";
+      setFilter("all");
+    } else if (event?.oldURL.endsWith("#iclr-2027")) {
+      searchInput.value = searchQuery = "";
+      renderPublications();
+    }
   }
-
-  document.querySelector(".spot-iclr").addEventListener("click", () => {
-    if (location.hash === "#iclr-2027") showICLR();
-  });
-  window.addEventListener("hashchange", () => {
-    if (location.hash === "#iclr-2027") showICLR();
-    else if (currentFilter === "iclr") setFilter("all");
-  });
+  window.addEventListener("hashchange", syncPublicationLink);
 
   // Event Listeners
   document.getElementById("pub-filters").addEventListener("click", (e) => {
     const pill = e.target.closest(".filter-pill");
     if (!pill) return;
-    if (pill.dataset.filter === "iclr") {
-      showICLR();
-      history.replaceState(null, "", "#iclr-2027");
-    } else {
-      if (location.hash === "#iclr-2027") history.replaceState(null, "", "#publications");
-      setFilter(pill.dataset.filter);
+    if (location.hash === "#iclr-2027") {
+      history.replaceState(null, "", "#publications");
+      searchInput.value = searchQuery = "";
     }
+    setFilter(pill.dataset.filter);
   });
 
-  document.getElementById("pub-search").addEventListener("input", (e) => {
+  searchInput.addEventListener("input", (e) => {
+    if (location.hash === "#iclr-2027") history.replaceState(null, "", "#publications");
     searchQuery = e.target.value;
     renderPublications();
   });
@@ -530,7 +526,7 @@
 
   document.getElementById("lang-toggle").addEventListener("click", (e) => {
     const heading = document.getElementById("iclr-2027");
-    const keepHeading = currentFilter === "iclr" && Math.abs(heading.getBoundingClientRect().top - 88) < 40;
+    const keepHeading = location.hash === "#iclr-2027" && Math.abs(heading.getBoundingClientRect().top - 88) < 40;
     currentLang = currentLang === "zh" ? "en" : "zh";
     e.target.textContent = currentLang === "zh" ? "EN" : "中";
     renderProfile();
@@ -569,11 +565,11 @@
   });
 
   // Init
-  if (location.hash === "#iclr-2027") currentFilter = "iclr";
   renderProfile();
   renderMetrics();
   renderResearchAreas();
-  setFilter(currentFilter);
+  if (location.hash === "#iclr-2027") syncPublicationLink();
+  else setFilter(currentFilter);
   renderExperiences();
   renderEduHonorsSkills();
   initCanvas();

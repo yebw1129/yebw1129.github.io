@@ -408,14 +408,6 @@ body {
   gap: 10px;
 }
 
-.spot-iclr {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text);
-  text-decoration: none;
-}
-.spot-iclr:hover, .spot-iclr:focus-visible { color: var(--accent); }
 #iclr-2027 { scroll-margin-top: 88px; }
 
 .badge-mini {

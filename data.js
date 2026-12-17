@@ -111,20 +111,20 @@ window.SITE_DATA = {
       role: "First Author",
       category: "agent",
       featured: true,
-      highlightZh: "Qwen3.7-Max 翻译准确率 89.0% → 99.2%",
-      highlightEn: "Qwen3.7-Max accuracy 89.0% → 99.2%",
-      tldrZh: "模型把生成的信号时序逻辑（STL）公式译回自然语言，用户读完就能指出哪里偏离了原意。模型根据反馈修正公式，用户全程无需读写形式化语法。在 500 条专家编写的需求上，闭环反馈让 7 个模型的翻译准确率均有提升。",
-      tldrEn: "The system translates each generated Signal Temporal Logic (STL) formula back into plain language. Users can spot a mismatch and correct it without reading or writing formal syntax. On 500 expert-written requirements, feedback improved translation accuracy across all seven models.",
+      highlightZh: "机器学习顶会 · 闭环 NL-to-STL 翻译 · Accuracy 89.0% → 99.2%",
+      highlightEn: "Top ML Conf. · Closed-Loop NL-to-STL · Accuracy 89.0% → 99.2%",
+      tldrZh: "提出面向自然语言到信号时序逻辑（NL-to-STL）翻译的闭环反馈框架，将生成的 STL 公式回译为自然语言，并根据用户反馈迭代修正规约。在 500 条专家编写的需求上，模拟用户反馈使 7 个模型的翻译准确率均有提升，其中 Qwen3.7-Max 从 89.0% 提升至 99.2%。",
+      tldrEn: "Proposes a closed-loop framework for translating natural language into Signal Temporal Logic (STL). It translates each formula back into natural language and refines it using user feedback. On 500 expert-written requirements, simulated feedback improved accuracy across all seven models, from 89.0% to 99.2% for Qwen3.7-Max.",
       links: {
         paper: "https://openreview.net/forum?id=gBN64ic4T3",
         arxiv: "https://arxiv.org/abs/2609.33287"
       },
       mainFigure: {
         src: "figures/feedback-stl.png",
-        caption: "Figure 2. Users check a plain-language description of the generated formula and refine the specification through feedback."
+        caption: "Figure 2: Overview of the closed-loop NL-to-STL framework. Users review a natural language description of the generated formula and provide feedback to refine it."
       },
       mainTable: {
-        caption: "Table 1 (arXiv:2609.33287). Translation accuracy with simulated feedback on 500 requirements. Gains are in percentage points.",
+        caption: "Table 1 (arXiv:2609.33287): Translation accuracy with simulated feedback on 500 requirements. Gains are in percentage points.",
         headers: ["Model", "Open loop", "Closed loop", "Gain (pp)"],
         rows: [
           ["Qwen2.5-0.5B-Instruct", "6.8%", "7.8%", "+1.0"],
@@ -155,10 +155,10 @@ window.SITE_DATA = {
       role: "Co-First Author",
       category: "agent",
       featured: true,
-      highlightZh: "长视频理解 · LVBench 58.9%",
-      highlightEn: "Long video understanding · LVBench 58.9%",
-      tldrZh: "长视频里，关键细节可能没被记住，也可能记住了却没被找出来。VideoEvolve 让两个智能体交替改进记忆构建和检索策略，按需回看关键片段。8B 模型在 LongVideoBench 和 LVBench 上的准确率分别达到 70.2% 和 58.9%。",
-      tldrEn: "A long-video system can miss a detail when building memory or fail to retrieve it later. VideoEvolve alternates between improving what to store and how to retrieve it, revisiting key clips when needed. The 8B model reaches 70.2% accuracy on LongVideoBench and 58.9% on LVBench.",
+      highlightZh: "机器学习顶会 · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
+      highlightEn: "Top ML Conf. · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
+      tldrZh: "提出面向长视频理解的记忆构建与检索策略协同进化框架 VideoEvolve，通过强化学习交替优化记忆构建智能体（Memory Evolver）与检索智能体（Retrieval Evolver）。VideoEvolve-8B 在 LongVideoBench 和 LVBench 上的准确率分别达到 70.2% 和 58.9%。",
+      tldrEn: "Introduces VideoEvolve, a framework that jointly improves memory construction and retrieval for long video understanding by alternating reinforcement learning updates between the Memory Evolver and the Retrieval Evolver. VideoEvolve-8B achieves 70.2% accuracy on LongVideoBench and 58.9% on LVBench.",
       links: {
         paper: "https://openreview.net/forum?id=x3rKKKW2Wg",
         arxiv: "https://arxiv.org/abs/2610.10183"
