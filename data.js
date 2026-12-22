@@ -41,11 +41,11 @@ window.SITE_DATA = {
 
   metrics: [
     {
-      value: "15",
+      value: "16",
       labelZh: "论文与预印本（11 篇一作/共一）",
       labelEn: "Papers & Preprints (11 First / Co-First)",
-      subZh: "ICLR ×2 · CCF-A ×5 · ICRA · IFAC ×2 · CASE",
-      subEn: "ICLR ×2 · CCF-A ×5 · ICRA · IFAC ×2 · CASE"
+      subZh: "ICLR ×2 · CCF-A ×5 · ICRA · AAMAS · IFAC ×2",
+      subEn: "ICLR ×2 · CCF-A ×5 · ICRA · AAMAS · IFAC ×2"
     },
     {
       value: "Top 10%",
@@ -101,92 +101,6 @@ window.SITE_DATA = {
   ],
 
   publications: [
-    {
-      id: "feedback-stl",
-      title: "Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation",
-      authors: "<strong>Bowen Ye</strong>, Xiang Yin",
-      venue: "ICLR 2027",
-      venueTier: "top-conf",
-      status: "Accepted",
-      role: "First Author",
-      category: "agent",
-      featured: true,
-      highlightZh: "机器学习顶会 · 闭环 NL-to-STL 翻译 · Accuracy 89.0% → 99.2%",
-      highlightEn: "Top ML Conf. · Closed-Loop NL-to-STL · Accuracy 89.0% → 99.2%",
-      tldrZh: "提出面向自然语言到信号时序逻辑（NL-to-STL）翻译的闭环反馈框架，将生成的 STL 公式回译为自然语言，并根据用户反馈迭代修正规约。在 500 条专家编写的需求上，模拟用户反馈使 7 个模型的翻译准确率均有提升，其中 Qwen3.7-Max 从 89.0% 提升至 99.2%。",
-      tldrEn: "Proposes a closed-loop framework for translating natural language into Signal Temporal Logic (STL). It translates each formula back into natural language and refines it using user feedback. On 500 expert-written requirements, simulated feedback improved accuracy across all seven models, from 89.0% to 99.2% for Qwen3.7-Max.",
-      links: {
-        paper: "https://openreview.net/forum?id=gBN64ic4T3",
-        arxiv: "https://arxiv.org/abs/2609.33287"
-      },
-      mainFigure: {
-        src: "figures/feedback-stl.png",
-        caption: "Figure 2: Overview of the closed-loop NL-to-STL framework. Users review a natural language description of the generated formula and provide feedback to refine it."
-      },
-      mainTable: {
-        caption: "Table 1 (arXiv:2609.33287): Translation accuracy with simulated feedback on 500 requirements. Gains are in percentage points.",
-        headers: ["Model", "Open loop", "Closed loop", "Gain (pp)"],
-        rows: [
-          ["Qwen2.5-0.5B-Instruct", "6.8%", "7.8%", "+1.0"],
-          ["Qwen2.5-3B-Instruct", "17.6%", "48.0%", "+30.4"],
-          ["Qwen2.5-7B-Instruct", "45.2%", "76.0%", "+30.8"],
-          ["Qwen3.8-27B", "86.4%", "98.0%", "+11.6"],
-          ["Qwen3.6-Flash", "81.4%", "99.0%", "+17.6"],
-          ["Qwen3.7-Max", "89.0%", "99.2%", "+10.2"],
-          ["Qwen3.8-Max", "88.6%", "99.2%", "+10.6"]
-        ],
-        highlightRow: 5
-      },
-      bibtex: `@inproceedings{ye2027feedback,
-  title={Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation},
-  author={Ye, Bowen and Yin, Xiang},
-  booktitle={International Conference on Learning Representations (ICLR)},
-  year={2027},
-  url={https://openreview.net/forum?id=gBN64ic4T3}
-}`
-    },
-    {
-      id: "videoevolve",
-      title: "VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding",
-      authors: "Yongchao Xu*, <strong>Bowen Ye*</strong> (Co-First Author), Jiefeng Gan, Junkai Ma, Wenzhao Li, Sen Tao, Yi Wei, Jiawei Liu",
-      venue: "ICLR 2027",
-      venueTier: "top-conf",
-      status: "Accepted",
-      role: "Co-First Author",
-      category: "agent",
-      featured: true,
-      highlightZh: "机器学习顶会 · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
-      highlightEn: "Top ML Conf. · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
-      tldrZh: "提出面向长视频理解的记忆构建与检索策略协同进化框架 VideoEvolve，通过强化学习交替优化记忆构建智能体（Memory Evolver）与检索智能体（Retrieval Evolver）。VideoEvolve-8B 在 LongVideoBench 和 LVBench 上的准确率分别达到 70.2% 和 58.9%。",
-      tldrEn: "Introduces VideoEvolve, a framework that jointly improves memory construction and retrieval for long video understanding by alternating reinforcement learning updates between the Memory Evolver and the Retrieval Evolver. VideoEvolve-8B achieves 70.2% accuracy on LongVideoBench and 58.9% on LVBench.",
-      links: {
-        paper: "https://openreview.net/forum?id=x3rKKKW2Wg",
-        arxiv: "https://arxiv.org/abs/2610.10183"
-      },
-      mainFigure: {
-        src: "figures/videoevolve.png",
-        caption: "Figure 2: Overview of VideoEvolve. Alternates between Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF)."
-      },
-      mainTable: {
-        caption: "Table 1 (arXiv:2610.10183): Long video understanding accuracy (%) compared with open reasoning & agentic Video-MLLMs.",
-        headers: ["Model", "VideoMME (w/o)", "VideoMME (w/)", "LongVideoBench", "LVBench", "MLVU", "MMVU"],
-        rows: [
-          ["Qwen3-VL-8B (Base)", "49.5", "52.7", "45.1", "30.3", "55.1", "60.4"],
-          ["Video-R1-7B", "57.6", "66.0", "57.4", "36.9", "61.6", "61.3"],
-          ["VideoZoomer-7B", "65.2", "—", "57.7", "41.5", "68.8", "61.6"],
-          ["ParaVT-8B", "62.1", "69.4", "60.4", "39.8", "65.0", "68.6"],
-          ["VideoEvolve-8B (Ours)", "68.4", "73.9", "70.2", "58.9", "72.4", "75.1"]
-        ],
-        highlightRow: 4
-      },
-      bibtex: `@inproceedings{xu2027videoevolve,
-  title={VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding},
-  author={Xu, Yongchao and Ye, Bowen and Gan, Jiefeng and Ma, Junkai and Li, Wenzhao and Tao, Sen and Wei, Yi and Liu, Jiawei},
-  booktitle={International Conference on Learning Representations (ICLR)},
-  year={2027},
-  url={https://openreview.net/forum?id=x3rKKKW2Wg}
-}`
-    },
     {
       id: "coevo-mem",
       title: "CoEvo-Mem: Co-Evolving Retrieval Policy and Memory Bank for LLM Agents",
@@ -272,6 +186,50 @@ window.SITE_DATA = {
 }`
     },
     {
+      id: "feedback-stl",
+      title: "Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation",
+      authors: "<strong>Bowen Ye</strong>, Xiang Yin",
+      venue: "ICLR 2027",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "First Author",
+      category: "agent",
+      featured: true,
+      highlightZh: "机器学习顶会 · 闭环 NL-to-STL 翻译 · Accuracy 89.0% → 99.2%",
+      highlightEn: "Top ML Conf. · Closed-Loop NL-to-STL · Accuracy 89.0% → 99.2%",
+      tldrZh: "提出面向自然语言到信号时序逻辑（NL-to-STL）翻译的闭环反馈框架，将生成的 STL 公式回译为自然语言，并根据用户反馈迭代修正规约。在 500 条专家编写的需求上，模拟用户反馈使 7 个模型的翻译准确率均有提升，其中 Qwen3.7-Max 从 89.0% 提升至 99.2%。",
+      tldrEn: "Proposes a closed-loop framework for translating natural language into Signal Temporal Logic (STL). It translates each formula back into natural language and refines it using user feedback. On 500 expert-written requirements, simulated feedback improved accuracy across all seven models, from 89.0% to 99.2% for Qwen3.7-Max.",
+      links: {
+        paper: "https://openreview.net/forum?id=gBN64ic4T3",
+        arxiv: "https://arxiv.org/abs/2609.33287"
+      },
+      mainFigure: {
+        src: "figures/feedback-stl.png",
+        caption: "Figure 2: Overview of the closed-loop NL-to-STL framework. Users review a natural language description of the generated formula and provide feedback to refine it."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2609.33287): Translation accuracy with simulated feedback on 500 requirements. Gains are in percentage points.",
+        headers: ["Model", "Open loop", "Closed loop", "Gain (pp)"],
+        rows: [
+          ["Qwen2.5-0.5B-Instruct", "6.8%", "7.8%", "+1.0"],
+          ["Qwen2.5-3B-Instruct", "17.6%", "48.0%", "+30.4"],
+          ["Qwen2.5-7B-Instruct", "45.2%", "76.0%", "+30.8"],
+          ["Qwen3.8-27B", "86.4%", "98.0%", "+11.6"],
+          ["Qwen3.6-Flash", "81.4%", "99.0%", "+17.6"],
+          ["Qwen3.7-Max", "89.0%", "99.2%", "+10.2"],
+          ["Qwen3.8-Max", "88.6%", "99.2%", "+10.6"]
+        ],
+        highlightRow: 5
+      },
+      bibtex: `@inproceedings{ye2027feedback,
+  title={Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation},
+  author={Ye, Bowen and Yin, Xiang},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  url={https://openreview.net/forum?id=gBN64ic4T3}
+}`
+    },
+    {
       id: "bridging-stl",
       title: "Bridging Perception and Planning: Towards End-to-End Planning for Signal Temporal Logic Tasks",
       authors: "<strong>Bowen Ye</strong>, et al.",
@@ -311,6 +269,48 @@ window.SITE_DATA = {
   year={2026},
   eprint={2509.12813},
   archivePrefix={arXiv}
+}`
+    },
+    {
+      id: "tasa-aamas",
+      title: "TASA: Predicate-Validated Residual Allocation for Stateful Agent Teams",
+      authors: "<strong>Bowen Ye</strong>, et al.",
+      venue: "AAMAS 2027 Findings · CCF-B",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "First Author",
+      category: "agent",
+      featured: true,
+      highlightZh: "Accept as AAMAS 2027 Findings (CCF-B，多智能体顶会) · 零未授权执行 · 谓词评估减少 46% · Live Service 12/12",
+      highlightEn: "Accepted at AAMAS 2027 Findings (CCF-B, Top Multi-Agent Conf.) · 0 Unauthorized Starts · -46% Predicate Evals · 12/12 Live Service",
+      tldrZh: "面向有状态多智能体团队（Stateful Agent Teams）提出谓词验证残差任务分配框架 TASA：通过类型化执行列、覆盖优先联合分配、持久化回执账本与依赖感知单次派发凭证，实现原子化资源预留与增量谓词重验；在 24 图并发评测中将谓词评估由 3,328 次降至 1,792 次且零未授权启动，在实时服务与故障恢复场景均达成 12/12 完成率（Token 消耗较 Two-call 降低 62%–64%）。",
+      tldrEn: "Proposes TASA, a predicate-validated residual task allocation framework for stateful multi-agent teams combining typed execution columns, coverage-first joint selection, an append-only receipt ledger, and atomic single-use dispatch tickets—cutting predicate evaluations from 3,328 to 1,792 (-46%) with zero unauthorized starts and achieving 12/12 completion on both Base and Recovery live service cohorts at ~63% lower token cost.",
+      links: {
+        paper: "papers/tasa.pdf",
+        project: "https://openreview.net/forum?id=0XlG2wCV4Z"
+      },
+      mainFigure: {
+        src: "figures/tasa.png",
+        caption: "Figure 1: Conceptual TASA interface — connecting LLM task/column proposals, typed admission boundaries, coverage-first joint allocation, predicate-validated single-use dispatch tickets, and an append-only receipt ledger."
+      },
+      mainTable: {
+        caption: "Table 2 (AAMAS 2027 Findings): Live service cohorts (12 paired conditions per arm). TASA achieves 12/12 completion on both Base and Recovery cohorts while using 62%–64% fewer tokens than Two-call.",
+        headers: ["Cohort", "Policy", "Complete", "Calls", "Tokens"],
+        rows: [
+          ["Base", "Two-call", "11/12", "242", "135,961"],
+          ["Base", "Additive", "12/12", "112", "51,122"],
+          ["Base", "TASA (Ours)", "12/12", "112", "51,151"],
+          ["Recovery", "Two-call", "11/12", "347", "235,570"],
+          ["Recovery", "Additive", "12/12", "154", "83,902"],
+          ["Recovery", "TASA (Ours)", "12/12", "154", "84,127"]
+        ],
+        highlightRow: 5
+      },
+      bibtex: `@inproceedings{ye2027tasa,
+  title={TASA: Predicate-Validated Residual Allocation for Stateful Agent Teams},
+  author={Ye, Bowen and others},
+  booktitle={Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS Findings)},
+  year={2027}
 }`
     },
     {
@@ -377,6 +377,48 @@ window.SITE_DATA = {
   author={Ye, Bowen and Zhao, Jianing and Li, Shaoyuan and Yin, Xiang},
   booktitle={IEEE International Conference on Automation Science and Engineering (CASE)},
   year={2024}
+}`
+    },
+    {
+      id: "videoevolve",
+      title: "VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding",
+      authors: "Yongchao Xu*, <strong>Bowen Ye*</strong> (Co-First Author), Jiefeng Gan, Junkai Ma, Wenzhao Li, Sen Tao, Yi Wei, Jiawei Liu",
+      venue: "ICLR 2027",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "Co-First Author",
+      category: "agent",
+      featured: true,
+      highlightZh: "机器学习顶会 · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
+      highlightEn: "Top ML Conf. · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
+      tldrZh: "提出面向长视频理解的记忆构建与检索策略协同进化框架 VideoEvolve，通过强化学习交替优化记忆构建智能体（Memory Evolver）与检索智能体（Retrieval Evolver）。VideoEvolve-8B 在 LongVideoBench 和 LVBench 上的准确率分别达到 70.2% 和 58.9%。",
+      tldrEn: "Introduces VideoEvolve, a framework that jointly improves memory construction and retrieval for long video understanding by alternating reinforcement learning updates between the Memory Evolver and the Retrieval Evolver. VideoEvolve-8B achieves 70.2% accuracy on LongVideoBench and 58.9% on LVBench.",
+      links: {
+        paper: "https://openreview.net/forum?id=x3rKKKW2Wg",
+        arxiv: "https://arxiv.org/abs/2610.10183"
+      },
+      mainFigure: {
+        src: "figures/videoevolve.png",
+        caption: "Figure 2: Overview of VideoEvolve. Alternates between Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF)."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2610.10183): Long video understanding accuracy (%) compared with open reasoning & agentic Video-MLLMs.",
+        headers: ["Model", "VideoMME (w/o)", "VideoMME (w/)", "LongVideoBench", "LVBench", "MLVU", "MMVU"],
+        rows: [
+          ["Qwen3-VL-8B (Base)", "49.5", "52.7", "45.1", "30.3", "55.1", "60.4"],
+          ["Video-R1-7B", "57.6", "66.0", "57.4", "36.9", "61.6", "61.3"],
+          ["VideoZoomer-7B", "65.2", "—", "57.7", "41.5", "68.8", "61.6"],
+          ["ParaVT-8B", "62.1", "69.4", "60.4", "39.8", "65.0", "68.6"],
+          ["VideoEvolve-8B (Ours)", "68.4", "73.9", "70.2", "58.9", "72.4", "75.1"]
+        ],
+        highlightRow: 4
+      },
+      bibtex: `@inproceedings{xu2027videoevolve,
+  title={VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding},
+  author={Xu, Yongchao and Ye, Bowen and Gan, Jiefeng and Ma, Junkai and Li, Wenzhao and Tao, Sen and Wei, Yi and Liu, Jiawei},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  url={https://openreview.net/forum?id=x3rKKKW2Wg}
 }`
     },
     {
