@@ -195,10 +195,10 @@ window.SITE_DATA = {
       role: "First Author",
       category: "agent",
       featured: true,
-      highlightZh: "机器学习顶会 · 用户意图形式化（虚拟 Agent & Physical AI）· Accuracy 89.0% → 99.2%",
-      highlightEn: "Top ML Conf. · Formalizing User Intent for Virtual Agents & Physical AI · 89.0% → 99.2%",
-      tldrZh: "将模糊的自然语言用户输入精准形式化为可校验、可执行的信号时序逻辑（STL）规约，作为下游 Agent 的明确目标约束——在虚拟环境 Agent 任务执行与强安全/实时约束的 Physical AI（具身机器人、自动驾驶等）场景中均具备关键价值。本文提出闭环反馈 NL-to-STL 框架，将生成的 STL 公式回译为自然语言并结合用户反馈迭代修正；在 500 条专家需求评测中，7 个模型准确率全面跃升，其中 Qwen3.7-Max 从 89.0% 提升至 99.2%。",
-      tldrEn: "Formalizes ambiguous natural-language user instructions into verifiable, executable Signal Temporal Logic (STL) specifications for downstream agents—unlocking reliable task execution in virtual-environment agents and especially safety-critical Physical AI systems. Proposes a closed-loop NL-to-STL framework that back-translates STL formulas for user-guided refinement, improving accuracy across all 7 tested LLMs on 500 expert requirements (Qwen3.7-Max: 89.0% → 99.2%).",
+      highlightZh: "机器学习顶会 · 用户零门槛 NL 闭环核验（虚拟 Agent & Physical AI）· Accuracy 89.0% → 99.2%",
+      highlightEn: "Top ML Conf. · NL-Only Closed-Loop Recheck for Agents & Physical AI · 89.0% → 99.2%",
+      tldrZh: "将模糊的自然语言用户输入精准形式化为可校验、可执行的信号时序逻辑（STL）规约，作为下游虚拟环境 Agent 与 Physical AI（具身机器人、自动驾驶等）的明确目标约束。框架的核心设计在于让用户始终停留在熟悉的自然语言（NL）领域（零 STL 语法门槛）：通过将生成的 STL 公式回译为自然语言进行闭环反馈修正——前置轻量核验（recheck）成本极低，却能把规约错误拦截在执行之前，避免昂贵的任务重跑（re-run）代价。在 500 条专家需求评测中，7 个模型准确率全面跃升，其中 Qwen3.7-Max 从 89.0% 提升至 99.2%。",
+      tldrEn: "Formalizes ambiguous natural-language user instructions into verifiable, executable Signal Temporal Logic (STL) specifications for virtual-environment agents and safety-critical Physical AI systems. Keeping the user entirely within their familiar natural-language domain (zero formal-methods barrier), our closed-loop framework back-translates generated STL into NL for cheap upfront rechecking—catching specification errors before expensive execution and re-runs. On 500 expert requirements, accuracy improves across all 7 LLMs (Qwen3.7-Max: 89.0% → 99.2%).",
       links: {
         paper: "https://openreview.net/forum?id=gBN64ic4T3",
         arxiv: "https://arxiv.org/abs/2609.33287"
