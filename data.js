@@ -195,10 +195,10 @@ window.SITE_DATA = {
       role: "First Author",
       category: "agent",
       featured: true,
-      highlightZh: "机器学习顶会 · 闭环 NL-to-STL 翻译 · Accuracy 89.0% → 99.2%",
-      highlightEn: "Top ML Conf. · Closed-Loop NL-to-STL · Accuracy 89.0% → 99.2%",
-      tldrZh: "提出面向自然语言到信号时序逻辑（NL-to-STL）翻译的闭环反馈框架，将生成的 STL 公式回译为自然语言，并根据用户反馈迭代修正规约。在 500 条专家编写的需求上，模拟用户反馈使 7 个模型的翻译准确率均有提升，其中 Qwen3.7-Max 从 89.0% 提升至 99.2%。",
-      tldrEn: "Proposes a closed-loop framework for translating natural language into Signal Temporal Logic (STL). It translates each formula back into natural language and refines it using user feedback. On 500 expert-written requirements, simulated feedback improved accuracy across all seven models, from 89.0% to 99.2% for Qwen3.7-Max.",
+      highlightZh: "机器学习顶会 · 用户意图形式化（虚拟 Agent & Physical AI）· Accuracy 89.0% → 99.2%",
+      highlightEn: "Top ML Conf. · Formalizing User Intent for Virtual Agents & Physical AI · 89.0% → 99.2%",
+      tldrZh: "将模糊的自然语言用户输入精准形式化为可校验、可执行的信号时序逻辑（STL）规约，作为下游 Agent 的明确目标约束——在虚拟环境 Agent 任务执行与强安全/实时约束的 Physical AI（具身机器人、自动驾驶等）场景中均具备关键价值。本文提出闭环反馈 NL-to-STL 框架，将生成的 STL 公式回译为自然语言并结合用户反馈迭代修正；在 500 条专家需求评测中，7 个模型准确率全面跃升，其中 Qwen3.7-Max 从 89.0% 提升至 99.2%。",
+      tldrEn: "Formalizes ambiguous natural-language user instructions into verifiable, executable Signal Temporal Logic (STL) specifications for downstream agents—unlocking reliable task execution in virtual-environment agents and especially safety-critical Physical AI systems. Proposes a closed-loop NL-to-STL framework that back-translates STL formulas for user-guided refinement, improving accuracy across all 7 tested LLMs on 500 expert requirements (Qwen3.7-Max: 89.0% → 99.2%).",
       links: {
         paper: "https://openreview.net/forum?id=gBN64ic4T3",
         arxiv: "https://arxiv.org/abs/2609.33287"
@@ -666,10 +666,10 @@ window.SITE_DATA = {
       role: "First Author",
       category: "agent",
       featured: true,
-      highlightZh: "Local 4B Model Outperforms GPT-5.4 & Claude-Opus-4.7 on STL-Bench",
-      highlightEn: "Local 4B Model Outperforms GPT-5.4 & Claude-Opus-4.7 on STL-Bench",
-      tldrZh: "面向自然语言到信号时序逻辑（NL→STL）的高精度本地化生成，结合显式多步推理、确定性数值/单位工具调用与结果有界过程奖励学习（Outcome-Bounded PRM），在双语评测集 STL-Bench 上以本地 4B 模型大幅超越 GPT-5.4、DeepSeek-V4 与 Claude-Opus-4.7。",
-      tldrEn: "Adapts compact local LLMs for NL-to-STL translation via explicit multi-step reasoning, deterministic numerical/unit tool calls, and outcome-bounded process-rewarded learning, outperforming GPT-5.4, DeepSeek-V4, and Claude-Opus-4.7 on STL-Bench.",
+      highlightZh: "用户意图形式化（Agent & Physical AI）· 本地 4B 模型超越 GPT-5.4 & Claude-Opus-4.7",
+      highlightEn: "Formalizing User Intent (Agent & Physical AI) · Local 4B Outperforms GPT-5.4 & Claude-Opus-4.7",
+      tldrZh: "将开放自然语言需求转化为面向虚拟 Agent 与 Physical AI（机器人/信息物理系统）的精确可验证 STL 任务规约，打通「人类自然语言指令 → 形式化目标约束 → 下游 Agent 安全求解」链路。结合显式多步推理、确定性数值/单位工具调用与结果有界过程奖励学习（Outcome-Bounded PRM），在双语评测集 STL-Bench 上以本地 4B 模型大幅超越 GPT-5.4、DeepSeek-V4 与 Claude-Opus-4.7。",
+      tldrEn: "Bridges natural-language user intent and verifiable Signal Temporal Logic (STL) specifications for virtual-environment agents and Physical AI / cyber-physical systems. Combines explicit multi-step reasoning, deterministic numerical/unit tool calls, and outcome-bounded process-rewarded learning so a compact local 4B model substantially outperforms GPT-5.4, DeepSeek-V4, and Claude-Opus-4.7 on STL-Bench.",
       links: {
         paper: "https://arxiv.org/pdf/2605.06483.pdf",
         arxiv: "https://arxiv.org/abs/2605.06483"
