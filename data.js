@@ -113,8 +113,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "CCF-A 人工智能顶会 · All 6 Benchmarks SOTA · LoCoMo 81.71",
       highlightEn: "CCF-A Top AI Conf. · All 6 Benchmarks SOTA · LoCoMo 81.71",
-      tldrZh: "面向长程 LLM Agent 记忆系统的核心闭环难题，提出类型化关系记忆图（Dense/Sparse/Time）与先验引导残差路由器协同进化框架 CoEvo-Mem：通过交替优化 Agent 的检索路由策略与记忆库结构打破非平稳耦合，在 OS 交互、代码、多模态、科学问答、工具调用及长程对话记忆（LoCoMo 81.71）等 6 大 Agent 基准全面 SOTA。",
-      tldrEn: "Addresses the core closed-loop challenge of long-horizon LLM Agent memory systems by co-evolving a typed relational memory graph (dense/sparse/temporal) with a prior-guided residual router via alternating updates—achieving SOTA across 6 agent benchmarks and 81.71 Overall on LoCoMo QA.",
+      tldrZh: "面向长程 LLM Agent 记忆系统中「检索策略优化」与「记忆库结构演化」长期割裂的痛点，提出闭环协同进化框架 CoEvo-Mem。在冻结主干回答模型的前提下，构建融合 Dense、Sparse 与时间关系的类型化关系记忆图，并设计先验引导残差路由器对混合查询进行动态加权；通过交替执行“固定记忆优化路由”与“固定路由演化记忆”有效打破联合训练的非平稳耦合，实现 Agent 记忆检索、经验估值与结构更新的端到端自优化。在 OS 交互（LLAB）、代码（LiveCodeBench）、多模态（MMMU Pro）、科学问答（GPQA Diamond）、工具调用（BFCL）及长程对话记忆（LoCoMo 81.71）等 6 大基准全面取得 SOTA。",
+      tldrEn: "Addresses the longstanding disconnect between retrieval-policy optimization and memory-bank evolution in long-horizon LLM Agents via CoEvo-Mem, a closed-loop co-evolution framework. Keeping the answering LLM frozen, it pairs a typed relational memory graph (dense, sparse, and temporal edges) with a prior-guided residual router that dynamically weights hybrid query rewrites. By alternating router updates and trajectory-conditioned memory graph evolution, it mitigates non-stationarity and unifies retrieval, valuation, and structural updates—achieving SOTA across six diverse agent benchmarks (LLAB, LiveCodeBench, MMMU Pro, GPQA Diamond, BFCL) and 81.71 Overall on LoCoMo QA.",
       links: {
         paper: "https://arxiv.org/pdf/2608.01739.pdf",
         arxiv: "https://arxiv.org/abs/2608.01739"
@@ -158,8 +158,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "CCF-A 人工智能顶会 · 多时间尺度 Agent 行为与策略演化 · 4 LLM Backends",
       highlightEn: "CCF-A Top AI Conf. · Multi-Timescale Agent Behavior & Policy Evolution · 4 LLM Backends",
-      tldrZh: "提出面向 LLM Agent 的多时间尺度行为演化框架 TriEvo，在固定基座模型权重下显式解耦长期人格先验（Persona/Soul）、短期交互记忆（Memory）与跨任务可迁移自然语言策略（Strategy）；在 4 个主流大模型后端与 4,500 轮多智能体交互实验中，系统验证了三类信息载体的持久化机制与策略-先验耦合对 Agent 决策行为、协作效率与长期适应度的关键影响。",
-      tldrEn: "Proposes TriEvo, a multi-timescale LLM Agent behavioral evolution framework decoupling persistent persona priors (Soul), short-term interaction Memory, and transferable natural-language Strategy rules under fixed LLM weights—systematically quantifying how information persistence and policy-prior coupling govern agent decision-making and cooperative fitness across 4 LLM backends.",
+      tldrZh: "面向固定基座大模型权重下的 LLM Agent 长期行为演化与多智能体协作难题，提出可控多时间尺度框架 TriEvo。框架将影响 Agent 决策的三类信息载体显式解耦：跨代持久化的性格先验（Soul/OCEAN）、单次生命周期内动态更新并重置的短期交互记忆（Memory），以及跨代重组与变异的自然语言策略规则（Strategy），从而能够在不改动模型参数的前提下精准拆解“信息持久化方式”与“先验-策略耦合”对 Agent 行为的影响。在 4 个主流大模型后端与 4,500 轮多智能体交互实验中，系统验证了三通道配置对群体累积适应度的显著增益，以及打乱策略-先验配对对 Agent 探索行为轨迹的稳定定向效应。",
+      tldrEn: "Investigates long-horizon behavioral evolution and multi-agent coordination under fixed LLM weights through TriEvo, a controlled multi-timescale framework. It explicitly decouples three adaptive information carriers—heritable persona priors (Soul/OCEAN), resettable within-episode interaction Memory, and transferable natural-language Strategy rules—enabling controlled interventions on information persistence and prior-strategy coupling without parameter updates. Across 4 LLM backends and 4,500 simulated generations, TriEvo demonstrates how channel configurations drive cumulative cooperative fitness and how disrupting shared-parent Soul–Strategy pairing consistently alters agent exploration trajectories.",
       links: {
         paper: "papers/trievo.pdf"
       },
@@ -197,8 +197,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "机器学习顶会 · 用户零门槛 NL 闭环核验（虚拟 Agent & Physical AI）· Accuracy 89.0% → 99.2%",
       highlightEn: "Top ML Conf. · NL-Only Closed-Loop Recheck for Agents & Physical AI · 89.0% → 99.2%",
-      tldrZh: "将模糊的自然语言用户输入精准形式化为可校验、可执行的信号时序逻辑（STL）规约，作为下游虚拟环境 Agent 与 Physical AI（具身机器人、自动驾驶等）的明确目标约束。框架的核心设计在于让用户始终停留在熟悉的自然语言（NL）领域（零 STL 语法门槛）：通过将生成的 STL 公式回译为自然语言进行闭环反馈修正——前置轻量核验（recheck）成本极低，却能把规约错误拦截在执行之前，避免昂贵的任务重跑（re-run）代价。在 500 条专家需求评测中，7 个模型准确率全面跃升，其中 Qwen3.7-Max 从 89.0% 提升至 99.2%。",
-      tldrEn: "Formalizes ambiguous natural-language user instructions into verifiable, executable Signal Temporal Logic (STL) specifications for virtual-environment agents and safety-critical Physical AI systems. Keeping the user entirely within their familiar natural-language domain (zero formal-methods barrier), our closed-loop framework back-translates generated STL into NL for cheap upfront rechecking—catching specification errors before expensive execution and re-runs. On 500 expert requirements, accuracy improves across all 7 LLMs (Qwen3.7-Max: 89.0% → 99.2%).",
+      tldrZh: "面向虚拟环境 Agent 与强安全约束 Physical AI（具身机器人、自动驾驶等）落地时的“人类模糊指令难以直接转化为精确可执行目标”痛点，提出面向 NL-to-STL 的闭环反馈形式化框架。框架的核心设计在于让用户始终停留在熟悉的自然语言（NL）领域、实现零形式化语法门槛：系统先将需求翻译为可校验的信号时序逻辑（STL）公式，再回译为自然语言供用户核验与反馈修正——我们认为执行前的轻量核验（recheck）成本极低，而在昂贵的仿真或物理执行中途才发现目标偏差并重跑（re-run）代价极高。在 500 条专家需求评测中，闭环反馈使全部 7 个模型准确率显著跃升，其中 Qwen3.7-Max 从 89.0% 提升至 99.2%。",
+      tldrEn: "Tackles the ambiguity gap between open-ended human instructions and verifiable goals for both virtual-environment agents and safety-critical Physical AI systems via a closed-loop NL-to-STL framework. Its core design keeps users entirely within their familiar natural-language domain (zero formal-methods barrier) by back-translating generated Signal Temporal Logic (STL) formulas into NL for interactive verification and refinement—leveraging the key systems insight that upfront rechecking is cheap whereas catching specification errors mid-execution and re-running is prohibitively expensive. On 500 expert requirements, simulated user feedback lifts accuracy across all 7 LLMs, pushing Qwen3.7-Max from 89.0% to 99.2%.",
       links: {
         paper: "https://openreview.net/forum?id=gBN64ic4T3",
         arxiv: "https://arxiv.org/abs/2609.33287"
@@ -241,8 +241,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "CCF-B 机器人与控制领域顶会 · All (ID) 88.00% (+10.12pp)",
       highlightEn: "CCF-B Top Robotics Conf. · All (ID) 88.00% (+10.12pp)",
-      tldrZh: "面向具身智能体（Embodied Agent）感知与规划割裂的痛点，提出结构感知混合专家架构 S-MSP：将复杂形式化任务目标（STL）解析为带时间区间的算子 Token 并路由至专家模块，让 Agent 直接从原始多视角视觉输入端到端生成安全可验证的执行轨迹，在 ID 场景达 88.00% 成功率（+10.12pp）并显著提升 OOD 泛化。",
-      tldrEn: "Tackles the perception-planning gap in Embodied Agents with S-MSP, a structure-aware Mixture-of-Experts architecture that parses formal STL task specifications into operator tokens so agents generate verifiable, safe trajectories directly from raw multi-view observations (88.00% ID success, +10.12pp).",
+      tldrZh: "面向具身智能体（Embodied Agent）中「感知模块」与「符号规划模块」长期割裂、导致误差累积与动态场景适应性差的痛点，提出端到端感知-规划架构 S-MSP。模型将复杂信号时序逻辑（STL）任务公式解析为带时间区间的抽象语法树（AST）算子 Token，并结合多视角视觉特征与位姿上下文，通过结构感知混合专家（Mixture-of-Experts）路由至不同逻辑算子专家，直接自回归生成满足时序逻辑与安全约束的可执行轨迹。该方法使具身 Agent 无需手工建图与离散化即可完成组合式复杂任务，在 ID 测试集达到 88.00% 成功率（较基线提升 +10.12pp），并在未见 OOD 场景展现出显著泛化优势。",
+      tldrEn: "Bridges the traditional separation between perception and symbolic task planning in Embodied Agents via S-MSP, an end-to-end structure-aware Mixture-of-Experts planner. It parses complex Signal Temporal Logic (STL) task specifications into temporally anchored AST operator tokens and fuses them with multi-view visual features and pose context, routing tokens to operator-specific experts to autoregressively decode safe, STL-compliant trajectories directly from raw images. Eliminating manual map discretization, S-MSP boosts in-distribution success to 88.00% (+10.12pp over baseline) while improving generalization across unseen OOD layouts.",
       links: {
         paper: "https://arxiv.org/pdf/2509.12813.pdf",
         arxiv: "https://arxiv.org/abs/2509.12813"
@@ -283,8 +283,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "Accept as AAMAS 2027 Findings (CCF-B，多智能体顶会) · 零未授权执行 · 谓词评估减少 46% · Live Service 12/12",
       highlightEn: "Accepted at AAMAS 2027 Findings (CCF-B, Top Multi-Agent Conf.) · 0 Unauthorized Starts · -46% Predicate Evals · 12/12 Live Service",
-      tldrZh: "面向有状态多智能体团队（Stateful Agent Teams）提出谓词验证残差任务分配框架 TASA：通过类型化执行列、覆盖优先联合分配、持久化回执账本与依赖感知单次派发凭证，实现原子化资源预留与增量谓词重验；在 24 图并发评测中将谓词评估由 3,328 次降至 1,792 次且零未授权启动，在实时服务与故障恢复场景均达成 12/12 完成率（Token 消耗较 Two-call 降低 62%–64%）。",
-      tldrEn: "Proposes TASA, a predicate-validated residual task allocation framework for stateful multi-agent teams combining typed execution columns, coverage-first joint selection, an append-only receipt ledger, and atomic single-use dispatch tickets—cutting predicate evaluations from 3,328 to 1,792 (-46%) with zero unauthorized starts and achieving 12/12 completion on both Base and Recovery live service cohorts at ~63% lower token cost.",
+      tldrZh: "面向有状态多智能体团队（Stateful Agent Teams）在动态并发执行中“规划时合法、派发时环境或预算已变更”的系统级难题，提出谓词验证残差任务分配框架 TASA。框架在 LLM 提案与真实工具调用之间建立显式执行契约：通过类型化执行列与覆盖优先两阶段分配确保必做任务零遗漏，借助只追加持久化回执账本严格区分历史证据与当前授权，并利用 8 个纯谓词的依赖版本缓存与原子化单次派发凭证（Single-Use Ticket）在临界区内完成增量重验与资源预留。在 24 图并发评测中将谓词评估从 3,328 次降至 1,792 次（-46%）且实现零未授权启动，在实时 API 服务与故障恢复场景均达成 12/12 满完成率且 Token 消耗较 Two-call 降低 62%–64%。",
+      tldrEn: "Solves the state-drift and concurrency safety problem in Stateful Multi-Agent Teams—where plans valid at proposal time become stale before tool invocation—through TASA, a predicate-validated residual allocation contract. Between LLM proposals and real execution, TASA enforces coverage-first joint allocation over typed columns, separates historical evidence from current authorization via an append-only receipt ledger, and performs dependency-aware incremental predicate revalidation with atomic single-use dispatch tickets. Across 24-graph concurrent studies, caching cuts predicate evaluations from 3,328 to 1,792 (-46%) with zero unauthorized starts, while live-service Base and Recovery cohorts both achieve 12/12 completion at 62%–64% lower token cost than Two-call.",
       links: {
         paper: "papers/tasa.pdf",
         project: "https://openreview.net/forum?id=0XlG2wCV4Z"
@@ -325,8 +325,8 @@ window.SITE_DATA = {
       featured: false,
       highlightZh: "EI 会议 · 控制领域顶会（三年一届）· Model-Free Conformal Prediction",
       highlightEn: "EI Conf. · Triennial Flagship Control Congress · Conformal Prediction",
-      tldrZh: "面向具身与物理智能体（Physical AI Agent）的运行时安全护栏问题，提出无模型自触发预测监控框架 STEM：不依赖精确环境动力学模型，利用共形预测为 Agent 在线行为提供 1−α 有限样本安全覆盖保证并引入 f-散度抗分布偏移，通过按需触发观测在毫秒级延迟下大幅降低 Agent 感知与监控开销。",
-      tldrEn: "Builds STEM, a model-free self-triggered runtime safety guardrail for Physical AI and embodied agents—providing finite-sample (1−α) conformal safety guarantees robust to f-divergence distribution shifts while minimizing agent sensing overhead at millisecond latency.",
+      tldrZh: "面向具身智能体与物理世界 Agent（Physical AI）在动态未知环境中运行时安全监控开销高、且难以获取精确动力学模型的痛点，提出无模型自触发预测监控护栏 STEM。框架利用历史轨迹与场景语义训练神经预测器，结合共形预测（Conformal Prediction）构造具备 1−α 有限样本统计安全覆盖保证的未来可达集，并引入 f-散度模糊球抵御自触发采样引入的分布偏移，从而在每次决策时联合判断“继续执行还是安全停机”以及“下一次何时观测”。该方法在毫秒级延迟下显著降低 Agent 运行时感知与监控触发频率，同时保持与高频均匀监控相当的安全保障水平。",
+      tldrEn: "Introduces STEM, a model-free self-triggered runtime safety guardrail for embodied and Physical AI agents operating without white-box dynamics models. Combining neural trajectory forecasting with Conformal Prediction, STEM constructs short-horizon reachable sets with finite-sample (1−α) safety coverage guarantees and robustifies them against non-exchangeable distribution shifts via f-divergence ambiguity balls. At each step, the agent jointly decides safety actions (continue vs. stop) and optimal next-observation timing, matching baseline safety at millisecond latency with drastically fewer monitoring triggers.",
       links: {},
       bibtex: `@inproceedings{ye2026stem,
   title={STEM: Self-Triggered Predictive Monitoring for Dynamical Systems using Conformal Predictions},
@@ -347,8 +347,8 @@ window.SITE_DATA = {
       featured: false,
       highlightZh: "EI 会议 · 控制领域顶会（三年一届）· Multi-Agent scLTL",
       highlightEn: "EI Conf. · Triennial Flagship Control Congress · Multi-Agent scLTL",
-      tldrZh: "面向非完全协作多智能体系统（Multi-Agent Systems）的战略协同问题，提出影响力规划框架：当主 Agent 无法直接控制其他自治 Agent 时，通过建模对方任务规约并预判其理性响应，主动规划自身行动轨迹来间接引导协作伙伴，自然达成系统级长程时序任务目标。",
-      tldrEn: "Addresses strategic coordination in autonomous Multi-Agent Systems where a leader agent cannot directly control followers: by anticipating rational follower responses to their own task specs, the leader synthesizes actions that implicitly steer teammates toward system-level temporal logic goals.",
+      tldrZh: "面向非完全协作多智能体系统（Multi-Agent Systems）中“主 Agent 无法直接控制其他自治 Agent，但仍需达成系统级长程目标”的协同难题，提出影响力规划（Influential Planning）框架。区别于传统强中心化协作或纯对抗博弈假设，该方法面向遵循各自 co-safe LTL 任务规约的领导者与跟随者 Agent，通过显式建模跟随者的可行任务空间并预判其理性响应策略，为领导者合成既保留跟随者自身可行路径、又能通过环境与交互耦合间接引导其行为的规划方案，使“他者助力”自然且必然地保障整体复杂时序任务的完成。",
+      tldrEn: "Addresses strategic coordination in autonomous Multi-Agent Systems where a leader agent lacks direct control over a rational follower, each governed by individual co-safe LTL task specifications. Moving beyond strictly cooperative or purely adversarial assumptions, Influential Planning anticipates the follower's rational responses and synthesizes a leader policy that preserves feasible pathways for the follower while implicitly steering its behavior so that any rational follower execution guarantees satisfaction of the leader's system-level temporal logic objective.",
       links: {},
       bibtex: `@inproceedings{ye2026let,
   title={Let Others Help You: Influential Planning for Multi-Agent Systems under Temporal Logic Tasks},
@@ -369,8 +369,8 @@ window.SITE_DATA = {
       featured: false,
       highlightZh: "EI 会议 · IEEE RAS 三大旗舰会议之一",
       highlightEn: "EI Conf. · IEEE RAS Flagship Conference",
-      tldrZh: "面向多智能体团队（Multi-Agent Teams）的复杂任务分配与优先级协调问题，提出带个体目标顺序约束的时序逻辑规划框架：在确保团队级复杂任务规范满足的同时，显式保障不同 Agent 之间的任务优先级与执行顺序约束，实现高效分层协作调度。",
-      tldrEn: "Solves priority-aware task allocation and coordination for Multi-Agent Teams under temporal logic tasks, jointly enforcing team-level specifications and agent-level objective ordering constraints for scalable hierarchical scheduling.",
+      tldrZh: "面向多智能体团队（Multi-Agent Teams）在复杂任务编排中既要满足全局时序逻辑规范、又要兼顾成员间任务优先级与安全顺序约束的调度难题，提出带排序约束的多智能体时序逻辑任务规划方法。框架将团队级 LTL 协同目标与个体级目标函数相对排序约束统一纳入形式化规划问题，解决了多 Agent 并行执行中常见的资源争用、优先权冲突与隐式安全顺序违背问题，为异构多智能体团队提供高效、可验证的分层协作调度能力。",
+      tldrEn: "Tackles priority-aware task allocation and coordination for Multi-Agent Teams operating under team-level LTL specifications alongside explicit relative ordering constraints across individual agents' objectives. By unifying global temporal logic synthesis with inter-agent priority and security-aware ordering requirements, the framework prevents priority inversions and enables scalable, verifiable hierarchical coordination.",
       links: {},
       bibtex: `@inproceedings{ye2024prioritize,
   title={Prioritize Team Actions: Multi-Agent Temporal Logic Task Planning with Ordering Constraints},
@@ -391,8 +391,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "机器学习顶会 · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
       highlightEn: "Top ML Conf. · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
-      tldrZh: "面向多模态长程 Agent（长视频理解与主动检索）提出记忆构建与检索策略协同进化框架 VideoEvolve：通过交替 Agentic RL 让 Memory Evolver（决定记什么）与 Retrieval Evolver（决定怎么查）在瓶颈感知（BEF）与能力前沿反馈（CEF）下持续进化，以 8B 检索骨干在 VideoMME、LongVideoBench、LVBench、MLVU、MMVU 六大基准全面领先开源模型。",
-      tldrEn: "Introduces VideoEvolve, an alternating Agentic RL framework for multimodal long-horizon agents that co-evolves a Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve) under bottleneck- and capability-aware feedback, achieving SOTA across 6 long-video benchmarks with an 8B backbone.",
+      tldrZh: "面向多模态长程 Agent 在长视频理解中“静态记忆构建与检索策略脱节、长上下文信息过载”的核心瓶颈，提出记忆与检索交替协同进化框架 VideoEvolve。框架通过交替 Agentic RL 联合训练 Memory Evolver（自主决定观察哪些片段、补充什么结构化记忆）与 Retrieval Evolver（自主决定何时检索、回看原始视频与推理作答），并引入瓶颈感知进化反馈（BEF）与能力前沿反馈（CEF）动态诊断下一轮演化重点。凭借仅 8B 检索骨干，VideoEvolve 在 VideoMME（68.4/73.9）、LongVideoBench（70.2）、LVBench（58.9/76.7）、MLVU（72.4）与 MMVU（75.1）六大长视频基准全面刷新开源 SOTA。",
+      tldrEn: "Tackles the disconnect between static video memory construction and retrieval policies in multimodal long-horizon agents via VideoEvolve, an alternating Agentic RL framework. It co-evolves a Memory Evolver (learning what temporal regions to observe and remember) and a Retrieval Evolver (learning how to search, revisit raw frames, and reason), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF) to steer each cycle's focus. With an 8B retrieval backbone, VideoEvolve achieves open-source SOTA across all six long-video benchmarks (VideoMME 68.4/73.9, LongVideoBench 70.2, LVBench 58.9, MLVU 72.4, MMVU 75.1).",
       links: {
         paper: "https://openreview.net/forum?id=x3rKKKW2Wg",
         arxiv: "https://arxiv.org/abs/2610.10183"
@@ -433,8 +433,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "CCF-A 人工智能顶会 · Success 97.5% vs TOAPP* 45.1% · Timeout 1.8%",
       highlightEn: "CCF-A Top AI Conf. · Success 97.5% vs TOAPP* 45.1% · Timeout 1.8%",
-      tldrZh: "面向部分可观测不确定环境的具身导航与规划 Agent，提出一致性感知状态转移-意图融合在线规划器：避免 Agent 过早坍缩到单一错误的地图假设，利用有限 Top-K 意图抽象保留关键任务不确定性，并通过基于近期物理进展的 KL 正则化校准消解多意图冲突与停滞，将成功率提升至 97.5%（超时率压降至 1.8%）。",
-      tldrEn: "Designs an online belief-to-intent planner for embodied agents operating under partial observability: instead of collapsing prematurely to a single MAP map, it preserves top-K transition intents and applies KL-regularized physical-coherence calibration to resolve multi-intent conflicts, reaching 97.5% success with only 1.8% timeouts.",
+      tldrZh: "面向部分可观测不确定语义环境中具身规划 Agent 容易因“过早坍缩到单一错误 MAP 地图假设”而陷入死循环或超时失败的痛点，提出一致性感知状态转移-意图融合在线规划器。框架将语义后验概率保留在自动机状态转移层面，通过有限 Top-K 转移意图抽象同时维护多个可行任务分支并执行风险门控 Dijkstra 规划；当多意图拉扯导致探索停滞时，利用基于近期物理进展的 KL 正则化在线校准动态重分配意图权重，既避免草率承诺又高效消解冲突。在随机障碍与房间拓扑地图评测中，将任务成功率提升至 97.5%（远超 TOAPP* 的 45.1%），并将超时率压降至 1.8%。",
+      tldrEn: "Resolves premature MAP-commitment failures in embodied agents executing co-safe LTL tasks under uncertain, static-view semantic maps via Coherence-Aware Transition-Intent Fusion. Instead of collapsing beliefs into a single point semantic map, the planner preserves automaton-relevant uncertainty through a finite top-K transition-intent abstraction with risk-gated Dijkstra fields, and applies a KL-regularized online calibration step driven by recent physical progress whenever competing intents cause stagnation. Across random-obstacle and room-grid benchmarks, it boosts task satisfaction to 97.5% (vs. 45.1% for TOAPP*) while cutting timeouts to 1.8%.",
       links: {
         paper: "papers/coherence-ltl.pdf"
       },
@@ -472,8 +472,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "CCF-A 多模态顶会 · CV-Bench +6.47% · MMVP +7.86%",
       highlightEn: "CCF-A Top Multimodal Conf. · CV-Bench +6.47% · MMVP +7.86%",
-      tldrZh: "面向多模态智能体（MLLM Agent）底层视觉感知退化与幻觉痛点，提出空间-频域视觉锚点学习（SSVAL）与视觉锚点提示注入（VAPI）：在多模态大模型中间层引入空间与频域（FFT）双重表示对齐，显著强化 Agent 在长上下文指令微调后的细粒度视觉理解与空间定位能力（CV-Bench +6.47%、MMVP +7.86%）。",
-      tldrEn: "Strengthens the visual perception backbone of Multimodal LLM Agents against representation drift and hallucination via Spatial-Spectral Visual Anchor Learning (SSVAL) and prompt injection, aligning intermediate spatial and FFT frequency features for major gains on fine-grained perception (CV-Bench +6.47%, MMVP +7.86%).",
+      tldrZh: "面向多模态大模型智能体（MLLM Agent）在视觉指令微调与深层推理中普遍存在的“视觉特征漂移、细粒度感知退化与幻觉频发”痛点，提出空间-频域视觉锚点学习（SSVAL）与视觉锚点提示注入（VAPI）。该方法将视觉基础模型（VFM）的步长采样先验注入可学习视觉锚点提示中，并在 LLM 中间层同时施加多尺度空间对齐与基于 FFT 的高低频频域对齐约束，仅引入 5.25M 额外参数即显著稳固多模态 Agent 的底层视觉感知表征。在 CLIP 与 SigLIP2 + Qwen2.5-7B 底座上的六大权威多模态基准全面提升，其中 CV-Bench²ᴰ 提升 +6.47%、MMVP 提升 +7.86%。",
+      tldrEn: "Addresses visual representation drift and perceptual degradation in Multimodal LLM Agents after instruction tuning through Spatial-Spectral Visual Anchor Learning (SSVAL) and Visual Anchor Prompt Injection (VAPI). By injecting stride-sampled Vision Foundation Model priors into learnable anchor prompts and imposing auxiliary multi-scale spatial plus FFT frequency-domain alignment in intermediate LLM layers (adding only 5.25M parameters), SSVAL strengthens fine-grained visual grounding across six multimodal benchmarks—delivering +6.47% on CV-Bench²ᴰ and +7.86% on MMVP for CLIP+Qwen2.5-7B.",
       links: {
         paper: "https://arxiv.org/pdf/2608.01635.pdf",
         arxiv: "https://arxiv.org/abs/2608.01635"
@@ -514,8 +514,8 @@ window.SITE_DATA = {
       featured: false,
       highlightZh: "Nonlinear Analysis: Hybrid Systems · 控制领域权威期刊 · HyperSTL",
       highlightEn: "Nonlinear Analysis: Hybrid Systems · SCI Journal (IF 4.3) · HyperSTL",
-      tldrZh: "面向高安全性与无歧义要求的智能体任务与运动联合规划（TAMP），引入信号时序逻辑超性质（HyperSTL）同时规划多条关联轨迹集合，赋能具身与物理 Agent 在信息流安全、意图可辨识性等高阶多轨迹约束下完成复杂长程决策。",
-      tldrEn: "Extends agent task and motion planning (TAMP) to HyperSTL hyperproperties over sets of trajectories, enabling embodied and physical agents to satisfy higher-order security, information-flow, and ambiguity-free planning constraints.",
+      tldrZh: "面向高安全性与强可解释性场景下智能体任务与运动联合规划（TAMP）无法仅凭单条轨迹刻画全局规范的局限，引入面向信号时序逻辑的超性质（HyperSTL）规划框架。该方法突破传统单轨迹满足性约束，支持智能体同时对多条执行轨迹集合之间的关联关系进行形式化建模与求解，从而赋能具身与物理智能体在信息流保密、抗观测混淆、无歧义意图表达等高阶系统级安全规范下完成复杂长程任务决策。",
+      tldrEn: "Overcomes the single-trajectory limitation of conventional agent task and motion planning (TAMP) by introducing HyperSTL, extending Signal Temporal Logic to hyperproperties over sets of trajectories. By formalizing relational constraints across multiple execution paths simultaneously, the framework enables embodied and physical agents to synthesize complex long-horizon plans satisfying higher-order security, information-flow, and ambiguity-free specifications.",
       links: {
         paper: "https://arxiv.org/pdf/2509.02184.pdf",
         arxiv: "https://arxiv.org/abs/2509.02184"
@@ -541,8 +541,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "CCF-A 类期刊 · SCI 1 区 · ImageNet OOD Avg 65.08% (ViT-B/16)",
       highlightEn: "CCF-A Journal · SCI Q1 · ImageNet OOD Avg 65.08% (ViT-B/16)",
-      tldrZh: "面向开放世界分布偏移下的视觉-语言智能体在线感知适应问题，提出双向原型-奖励协同进化框架（BPRE）：无需标注数据与重训，在测试时通过相似度、置信度与多样性三维质量奖励动态演化视觉原型，显著提升多模态 Agent 在真实开放环境中的零样本泛化与鲁棒识别能力（ImageNet OOD Avg 65.08%）。",
-      tldrEn: "Equips vision-language agents with label-free online perception adaptation under open-world distribution shifts: BPRE co-evolves visual prototypes at test time using similarity, confidence, and diversity quality rewards, improving zero-shot OOD robustness to 65.08% on ImageNet benchmarks.",
+      tldrZh: "面向视觉-语言智能体（VLM Agent）部署在开放动态环境中遭遇严重分布偏移、且无法获取源域数据或目标域标注的在线感知难题，提出双向原型-奖励协同进化测试时自适应框架 BPRE。框架设计了融合相似度、置信度与多样性三个维度的质量感知奖励模块（MQRM），在推理阶段动态评估无标注测试样本质量并驱动视觉缓存与类别原型双向协同进化，结合残差 Logit 细化有效缓解文本先验偏差。在 ImageNet 及其四大自然分布偏移基准上，以 CLIP-ViT-B/16 取得 65.08% OOD 平均准确率，显著增强多模态 Agent 的开放世界零样本鲁棒性。",
+      tldrEn: "Equips Vision-Language Agents with label-free online perception adaptation under severe open-world distribution shifts via BPRE, a Bidirectional Prototype-Reward Co-Evolution framework. Combining a Multi-dimensional Quality-aware Reward Module (similarity, confidence, and diversity) with dynamic visual cache and prototype co-evolution plus residual logit refinement, BPRE mitigates text-prior bias without source data or target labels—achieving 65.08% OOD average accuracy on CLIP-ViT-B/16 across ImageNet distribution-shift benchmarks.",
       links: {
         paper: "https://arxiv.org/pdf/2503.09394.pdf",
         arxiv: "https://arxiv.org/abs/2503.09394"
@@ -584,8 +584,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "SAGA · ScienceWorld Avg 67.0 (Prompt) / 66.9 (SFT+GRPO) · SOTA",
       highlightEn: "SAGA · ScienceWorld Avg 67.0 (Prompt) / 66.9 (SFT+GRPO) · SOTA",
-      tldrZh: "面向 LLM Agent 持续自进化与经验复用，提出经验驱动的分层知识抽象框架 SAGA：将 Agent 原始交互轨迹逐层提炼为元描述、可复用策略与高层经验原则，构建「知识抽象构建—记忆检索指导—原则约束动作重采样」闭环，在 ScienceWorld（67.0 / 66.9）与 ALFWorld 上超越 GPT-5.1、Claude-4-Sonnet 及 StraTA 等强基线。",
-      tldrEn: "Proposes SAGA, a closed-loop self-evolution framework for LLM Agents that hierarchically distills raw interaction trajectories into meta descriptions, reusable strategies, and regulating principles—guiding retrieval and resampling invalid actions to achieve SOTA on ScienceWorld (67.0 / 66.9) and ALFWorld.",
+      tldrZh: "面向 LLM Agent 在复杂长程交互任务中“仅靠堆叠原始轨迹上下文难以泛化、缺乏高层行为约束”的自进化瓶颈，提出经验驱动的分层知识抽象框架 SAGA。框架将 Agent 执行产生的原始交互轨迹逐层抽象为情景元描述、可复用过程策略与高层经验原则，构建「经验抽象构建—记忆检索指导—原则约束动作校验与重采样」的完整自进化闭环，在决策时若候选动作违背已习得原则即触发重采样纠偏。在 ScienceWorld 与 ALFWorld 两大交互式 Agent 基准上，Prompt 范式（67.0）与 SFT+GRPO 训练范式（66.9）均全面超越 GPT-5.1、Claude-4-Sonnet 与 StraTA 等强基线。",
+      tldrEn: "Addresses the generalization bottleneck of raw-trajectory memory in self-evolving LLM Agents through SAGA, a closed-loop experience-grounded knowledge abstraction framework. SAGA hierarchically distills raw agent trajectories into episodic meta descriptions, reusable procedural strategies, and high-level regulating principles—guiding memory retrieval during execution while actively auditing candidate actions and resampling whenever acquired principles are violated. On ScienceWorld and ALFWorld, both prompt-based (67.0) and SFT+GRPO training-based (66.9) SAGA variants substantially outperform GPT-5.1, Claude-4-Sonnet, and StraTA.",
       links: {
         paper: "https://arxiv.org/pdf/2610.06964.pdf",
         arxiv: "https://arxiv.org/abs/2610.06964"
@@ -626,8 +626,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "Shanghai Qi Zhi Institute · NAVSIM PDMS 90.0 · 120M Compact MoE",
       highlightEn: "Shanghai Qi Zhi Institute · NAVSIM PDMS 90.0 · 120M Compact MoE",
-      tldrZh: "面向自动驾驶具身智能体（Autonomous Driving Agent）的端到端决策与环境演化建模，提出 120M 轻量级离散 Token 自回归规划器 DAP：结合 VQ-VAE BEV 环境离散化、自车动作 Token 与稀疏 MoE 解码器实现“世界演化预测 + 自车策略生成”联合自回归，并引入离线 RL（SAC-BC）对齐安全与舒适度目标，在 NAVSIM 闭环评测达 90.0 PDMS（Comfort 100.0，EP 86.8）。",
-      tldrEn: "Presents DAP, a compact 120M-parameter autoregressive decision-making agent for autonomous driving that unifies VQ-VAE BEV world forecasting and discrete ego action generation via sparse MoE, refined with offline RL (SAC-BC) for safety and comfort to achieve 90.0 PDMS (100.0 Comfort, 86.8 EP) on closed-loop NAVSIM.",
+      tldrZh: "面向自动驾驶具身智能体（Autonomous Driving Agent）中纯轨迹回归监督稀疏、难以耦合环境动态演化的核心挑战，提出仅 120M 参数的紧凑型离散 Token 自回归规划器 DAP。框架利用 VQ-VAE 将鸟瞰图（BEV）语义与自车 κ-a 动作统一编码为离散 Token，通过带稀疏混合专家（Sparse MoE）层的 Decoder-Only 自回归 Transformer 联合预测未来环境演化与自车动作序列，提供时空对齐的稠密监督信号；并在行为克隆预训练之上引入离线强化学习（SAC-BC）微调对齐安全性与舒适度目标。在纯视觉 NAVSIM v1 闭环评测中以轻量参数取得 90.0 PDMS（Comfort 100.0，EP 86.8），并在 nuPlan 多项开环指标刷新 SOTA。",
+      tldrEn: "Tackles sparse trajectory supervision and weak environment-dynamics coupling in Autonomous Driving Agents with DAP, a compact 120M-parameter discrete-token autoregressive planner. Unifying VQ-VAE BEV environment tokens and discrete κ-a ego action tokens inside a sparse-MoE decoder-only Transformer, DAP jointly forecasts future scene evolution and ego trajectories for dense spatio-temporally aligned supervision, followed by offline RL (SAC-BC) fine-tuning for safety and ride comfort. On camera-only closed-loop NAVSIM v1, DAP reaches 90.0 PDMS (100.0 Comfort, 86.8 Ego Progress) alongside SOTA open-loop nuPlan performance.",
       links: {
         paper: "https://arxiv.org/pdf/2511.13306.pdf",
         arxiv: "https://arxiv.org/abs/2511.13306"
@@ -668,8 +668,8 @@ window.SITE_DATA = {
       featured: true,
       highlightZh: "用户意图形式化（Agent & Physical AI）· 本地 4B 模型超越 GPT-5.4 & Claude-Opus-4.7",
       highlightEn: "Formalizing User Intent (Agent & Physical AI) · Local 4B Outperforms GPT-5.4 & Claude-Opus-4.7",
-      tldrZh: "将开放自然语言需求转化为面向虚拟 Agent 与 Physical AI（机器人/信息物理系统）的精确可验证 STL 任务规约，打通「人类自然语言指令 → 形式化目标约束 → 下游 Agent 安全求解」链路。结合显式多步推理、确定性数值/单位工具调用与结果有界过程奖励学习（Outcome-Bounded PRM），在双语评测集 STL-Bench 上以本地 4B 模型大幅超越 GPT-5.4、DeepSeek-V4 与 Claude-Opus-4.7。",
-      tldrEn: "Bridges natural-language user intent and verifiable Signal Temporal Logic (STL) specifications for virtual-environment agents and Physical AI / cyber-physical systems. Combines explicit multi-step reasoning, deterministic numerical/unit tool calls, and outcome-bounded process-rewarded learning so a compact local 4B model substantially outperforms GPT-5.4, DeepSeek-V4, and Claude-Opus-4.7 on STL-Bench.",
+      tldrZh: "面向虚拟 Agent 与 Physical AI（机器人及信息物理系统）中“将含数值计算、单位换算与嵌套时序约束的自然语言指令精准形式化为可执行 STL 规约”的落地难题，提出工具增强过程奖励学习框架 ReasonSTL。为摆脱商用大模型 API 的延迟、成本与数据隐私束缚，框架赋能本地轻量级开源模型执行显式多步推理并调用确定性工具（时长解析、单位换算、数学求值与时间差计算），将中间结果组装为结构化 JSON-Tree STL 公式，并引入结果有界过程奖励学习（Outcome-Bounded PRM）对合法推理前缀与工具调用轨迹施加细粒度监督。在自建双语基准 STL-Bench 上，本地 4B 模型（EN 0.510 / CN 0.470）大幅超越 GPT-5.4、DeepSeek-V4 与 Claude-Opus-4.7。",
+      tldrEn: "Solves computation-heavy NL-to-STL intent formalization for virtual agents and Physical AI / cyber-physical systems without relying on costly, high-latency commercial APIs. ReasonSTL equips compact local open-source LLMs with explicit multi-step reasoning, deterministic tool calls (duration parsing, unit conversion, arithmetic evaluation, time-difference calculation), and structured JSON-tree STL synthesis, trained via Outcome-Bounded Process-Rewarded Learning to supervise valid reasoning prefixes and tool trajectories. On the bilingual STL-Bench, our local 4B model (0.510 EN / 0.470 CN) dramatically outperforms GPT-5.4, DeepSeek-V4, and Claude-Opus-4.7.",
       links: {
         paper: "https://arxiv.org/pdf/2605.06483.pdf",
         arxiv: "https://arxiv.org/abs/2605.06483"
