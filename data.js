@@ -186,6 +186,48 @@ window.SITE_DATA = {
 }`
     },
     {
+      id: "videoevolve",
+      title: "VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding",
+      authors: "Yongchao Xu*, <strong>Bowen Ye*</strong> (Co-First Author), Jiefeng Gan, Junkai Ma, Wenzhao Li, Sen Tao, Yi Wei, Jiawei Liu",
+      venue: "ICLR 2027",
+      venueTier: "top-conf",
+      status: "Accepted",
+      role: "Co-First Author",
+      category: "agent",
+      featured: true,
+      highlightZh: "机器学习顶会 · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
+      highlightEn: "Top ML Conf. · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
+      tldrZh: "面向多模态长程 Agent 在长视频理解中“静态记忆构建与检索策略脱节、长上下文信息过载”的核心瓶颈，提出记忆与检索交替协同进化框架 VideoEvolve。框架通过交替 Agentic RL 联合训练 Memory Evolver（自主决定观察哪些片段、补充什么结构化记忆）与 Retrieval Evolver（自主决定何时检索、回看原始视频与推理作答），并引入瓶颈感知进化反馈（BEF）与能力前沿反馈（CEF）动态诊断下一轮演化重点。凭借仅 8B 检索骨干，VideoEvolve 在 VideoMME（68.4/73.9）、LongVideoBench（70.2）、LVBench（58.9/76.7）、MLVU（72.4）与 MMVU（75.1）六大长视频基准全面刷新开源 SOTA。",
+      tldrEn: "Tackles the disconnect between static video memory construction and retrieval policies in multimodal long-horizon agents via VideoEvolve, an alternating Agentic RL framework. It co-evolves a Memory Evolver (learning what temporal regions to observe and remember) and a Retrieval Evolver (learning how to search, revisit raw frames, and reason), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF) to steer each cycle's focus. With an 8B retrieval backbone, VideoEvolve achieves open-source SOTA across all six long-video benchmarks (VideoMME 68.4/73.9, LongVideoBench 70.2, LVBench 58.9, MLVU 72.4, MMVU 75.1).",
+      links: {
+        paper: "https://openreview.net/forum?id=x3rKKKW2Wg",
+        arxiv: "https://arxiv.org/abs/2610.10183"
+      },
+      mainFigure: {
+        src: "figures/videoevolve.png",
+        caption: "Figure 2: Overview of VideoEvolve. Alternates between Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF)."
+      },
+      mainTable: {
+        caption: "Table 1 (arXiv:2610.10183): Long video understanding accuracy (%) compared with open reasoning & agentic Video-MLLMs.",
+        headers: ["Model", "VideoMME (w/o)", "VideoMME (w/)", "LongVideoBench", "LVBench", "MLVU", "MMVU"],
+        rows: [
+          ["Qwen3-VL-8B (Base)", "49.5", "52.7", "45.1", "30.3", "55.1", "60.4"],
+          ["Video-R1-7B", "57.6", "66.0", "57.4", "36.9", "61.6", "61.3"],
+          ["VideoZoomer-7B", "65.2", "—", "57.7", "41.5", "68.8", "61.6"],
+          ["ParaVT-8B", "62.1", "69.4", "60.4", "39.8", "65.0", "68.6"],
+          ["VideoEvolve-8B (Ours)", "68.4", "73.9", "70.2", "58.9", "72.4", "75.1"]
+        ],
+        highlightRow: 4
+      },
+      bibtex: `@inproceedings{xu2027videoevolve,
+  title={VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding},
+  author={Xu, Yongchao and Ye, Bowen and Gan, Jiefeng and Ma, Junkai and Li, Wenzhao and Tao, Sen and Wei, Yi and Liu, Jiawei},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  url={https://openreview.net/forum?id=x3rKKKW2Wg}
+}`
+    },
+    {
       id: "feedback-stl",
       title: "Feedback Makes Perfect: A Closed-Loop Framework for NL-to-STL Translation",
       authors: "<strong>Bowen Ye</strong>, Xiang Yin",
@@ -377,48 +419,6 @@ window.SITE_DATA = {
   author={Ye, Bowen and Zhao, Jianing and Li, Shaoyuan and Yin, Xiang},
   booktitle={IEEE International Conference on Automation Science and Engineering (CASE)},
   year={2024}
-}`
-    },
-    {
-      id: "videoevolve",
-      title: "VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding",
-      authors: "Yongchao Xu*, <strong>Bowen Ye*</strong> (Co-First Author), Jiefeng Gan, Junkai Ma, Wenzhao Li, Sen Tao, Yi Wei, Jiawei Liu",
-      venue: "ICLR 2027",
-      venueTier: "top-conf",
-      status: "Accepted",
-      role: "Co-First Author",
-      category: "agent",
-      featured: true,
-      highlightZh: "机器学习顶会 · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
-      highlightEn: "Top ML Conf. · VideoEvolve-8B · LongVideoBench 70.2% · LVBench 58.9%",
-      tldrZh: "面向多模态长程 Agent 在长视频理解中“静态记忆构建与检索策略脱节、长上下文信息过载”的核心瓶颈，提出记忆与检索交替协同进化框架 VideoEvolve。框架通过交替 Agentic RL 联合训练 Memory Evolver（自主决定观察哪些片段、补充什么结构化记忆）与 Retrieval Evolver（自主决定何时检索、回看原始视频与推理作答），并引入瓶颈感知进化反馈（BEF）与能力前沿反馈（CEF）动态诊断下一轮演化重点。凭借仅 8B 检索骨干，VideoEvolve 在 VideoMME（68.4/73.9）、LongVideoBench（70.2）、LVBench（58.9/76.7）、MLVU（72.4）与 MMVU（75.1）六大长视频基准全面刷新开源 SOTA。",
-      tldrEn: "Tackles the disconnect between static video memory construction and retrieval policies in multimodal long-horizon agents via VideoEvolve, an alternating Agentic RL framework. It co-evolves a Memory Evolver (learning what temporal regions to observe and remember) and a Retrieval Evolver (learning how to search, revisit raw frames, and reason), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF) to steer each cycle's focus. With an 8B retrieval backbone, VideoEvolve achieves open-source SOTA across all six long-video benchmarks (VideoMME 68.4/73.9, LongVideoBench 70.2, LVBench 58.9, MLVU 72.4, MMVU 75.1).",
-      links: {
-        paper: "https://openreview.net/forum?id=x3rKKKW2Wg",
-        arxiv: "https://arxiv.org/abs/2610.10183"
-      },
-      mainFigure: {
-        src: "figures/videoevolve.png",
-        caption: "Figure 2: Overview of VideoEvolve. Alternates between Memory Evolver (what to remember) and Retrieval Evolver (how to retrieve), guided by Bottleneck-Aware (BEF) and Capability-Aware Evolution Feedback (CEF)."
-      },
-      mainTable: {
-        caption: "Table 1 (arXiv:2610.10183): Long video understanding accuracy (%) compared with open reasoning & agentic Video-MLLMs.",
-        headers: ["Model", "VideoMME (w/o)", "VideoMME (w/)", "LongVideoBench", "LVBench", "MLVU", "MMVU"],
-        rows: [
-          ["Qwen3-VL-8B (Base)", "49.5", "52.7", "45.1", "30.3", "55.1", "60.4"],
-          ["Video-R1-7B", "57.6", "66.0", "57.4", "36.9", "61.6", "61.3"],
-          ["VideoZoomer-7B", "65.2", "—", "57.7", "41.5", "68.8", "61.6"],
-          ["ParaVT-8B", "62.1", "69.4", "60.4", "39.8", "65.0", "68.6"],
-          ["VideoEvolve-8B (Ours)", "68.4", "73.9", "70.2", "58.9", "72.4", "75.1"]
-        ],
-        highlightRow: 4
-      },
-      bibtex: `@inproceedings{xu2027videoevolve,
-  title={VideoEvolve: Co-Evolving Memory and Retrieval for Long Video Understanding},
-  author={Xu, Yongchao and Ye, Bowen and Gan, Jiefeng and Ma, Junkai and Li, Wenzhao and Tao, Sen and Wei, Yi and Liu, Jiawei},
-  booktitle={International Conference on Learning Representations (ICLR)},
-  year={2027},
-  url={https://openreview.net/forum?id=x3rKKKW2Wg}
 }`
     },
     {
